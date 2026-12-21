@@ -53,6 +53,45 @@ def test_f16_one_event_can_break_two_rules():
     }
 
 
+ZERO = ExceptionCode.ZERO_AGREED_AMOUNT
+AMOUNT = ExceptionCode.AMOUNT_MISMATCH
+CURRENCY = ExceptionCode.CURRENCY_MISMATCH
+
+
+@pytest.mark.parametrize(
+    ("changes", "expected"),
+    [
+        pytest.param({"charged_amount": 0}, {ZERO}, id="f19_nothing_charged"),
+        pytest.param({}, {ZERO, AMOUNT}, id="f20_something_charged"),
+        pytest.param({"charged_currency": "PEN"}, {ZERO, CURRENCY}, id="f21_other_currency"),
+        pytest.param(
+            {"charged_amount": 0, "charged_currency": "PEN"},
+            {ZERO, CURRENCY},
+            id="f22_both_zero_in_other_currency",
+        ),
+        pytest.param(
+            {"agreed_amount": 50_000, "charged_amount": 0},
+            {AMOUNT},
+            id="f23_only_charge_is_zero",
+        ),
+        pytest.param({"agreed_amount": 1, "charged_amount": 1}, set(), id="f24_smallest_price"),
+        pytest.param(
+            {"charged_amount": 0, "stock": 0},
+            {ZERO, ExceptionCode.OUT_OF_STOCK},
+            id="f25_no_stock",
+        ),
+        pytest.param(
+            {"charged_amount": 0, "status": OrderStatus.CANCELLED},
+            {ZERO},
+            id="f26_cancelled",
+        ),
+    ],
+)
+def test_zero_agreed_amount(changes, expected):
+    event = make_event(**({"agreed_amount": 0} | changes))
+    assert classify_event(event) == expected
+
+
 def test_f02_repeated_event_is_kept_once():
     assert deduplicate([make_event(), make_event()]) == [make_event()]
 

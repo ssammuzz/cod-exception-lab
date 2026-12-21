@@ -7,9 +7,11 @@ A rule flags an event for a person to check. It never changes an order.
 | `out_of_stock` | the order is `confirmed` and `stock` is 0 | The customer said yes, but there is nothing to ship. |
 | `amount_mismatch` | both currencies are equal and `charged_amount` differs from `agreed_amount` | The courier would collect a different amount from the one the customer accepted. |
 | `currency_mismatch` | `charged_currency` differs from `agreed_currency` | The amounts cannot be compared without a conversion nobody approved. |
+| `zero_agreed_amount` | `agreed_amount` is 0 | The price is probably missing. The code describes the data and does not guess the cause. |
 
 An event can break more than one rule. `amount_mismatch` is not evaluated when
-the currencies differ.
+the currencies differ. `zero_agreed_amount` does not depend on the currency, the
+status or the other rules: agreeing on 0 and charging 50,000 is two problems.
 
 ## Repeated events
 
@@ -39,6 +41,14 @@ previous ones would take time proportional to its square.
 | F16 | No stock and wrong amount | Both codes |
 | F17 | Same `event_id` from two sources | Two events kept |
 | F18 | Several events, one repeated | First arrivals, in order |
+| F19 | Agreed 0, charged 0 | `zero_agreed_amount` |
+| F20 | Agreed 0, charged 50,000 | `zero_agreed_amount` and `amount_mismatch` |
+| F21 | Agreed 0, charged 50,000 in another currency | `zero_agreed_amount` and `currency_mismatch` |
+| F22 | Agreed 0, charged 0 in another currency | `zero_agreed_amount` and `currency_mismatch` |
+| F23 | Agreed 50,000, charged 0 | Only `amount_mismatch` |
+| F24 | Agreed 1, charged 1 | No review |
+| F25 | Agreed 0, charged 0, no stock | `zero_agreed_amount` and `out_of_stock` |
+| F26 | Agreed 0, charged 0, cancelled | `zero_agreed_amount` |
 
 Missing fields, late updates, invalid status changes, free-text notes and model
 failures (F04, F07 to F10 and F12) come with the API and the later milestones.

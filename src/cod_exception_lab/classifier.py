@@ -10,6 +10,7 @@ class ExceptionCode(StrEnum):
     OUT_OF_STOCK = "out_of_stock"
     AMOUNT_MISMATCH = "amount_mismatch"
     CURRENCY_MISMATCH = "currency_mismatch"
+    ZERO_AGREED_AMOUNT = "zero_agreed_amount"
 
 
 class EventConflictError(Exception):
@@ -24,6 +25,8 @@ def classify_event(event: OrderEvent) -> set[ExceptionCode]:
     codes = set()
     if event.status == OrderStatus.CONFIRMED and event.stock == 0:
         codes.add(ExceptionCode.OUT_OF_STOCK)
+    if event.agreed_amount == 0:
+        codes.add(ExceptionCode.ZERO_AGREED_AMOUNT)
     if event.agreed_currency != event.charged_currency:
         # Amounts in different currencies cannot be compared.
         codes.add(ExceptionCode.CURRENCY_MISMATCH)
