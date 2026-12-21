@@ -11,6 +11,8 @@ class ExceptionCode(StrEnum):
     AMOUNT_MISMATCH = "amount_mismatch"
     CURRENCY_MISMATCH = "currency_mismatch"
     ZERO_AGREED_AMOUNT = "zero_agreed_amount"
+    # Needs the saved order, so storage.py adds it.
+    CHANGE_AFTER_CLOSE = "change_after_close"
 
 
 class EventConflictError(Exception):

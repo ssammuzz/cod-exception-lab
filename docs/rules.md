@@ -8,10 +8,14 @@ A rule flags an event for a person to check. It never changes an order.
 | `amount_mismatch` | both currencies are equal and `charged_amount` differs from `agreed_amount` | The courier would collect a different amount from the one the customer accepted. |
 | `currency_mismatch` | `charged_currency` differs from `agreed_currency` | The amounts cannot be compared without a conversion nobody approved. |
 | `zero_agreed_amount` | `agreed_amount` is 0 | The price is probably missing. The code describes the data and does not guess the cause. |
+| `change_after_close` | the order was `delivered` or `cancelled`, and something different happened later | Someone may be shipping a cancelled order. |
 
 An event can break more than one rule. `amount_mismatch` is not evaluated when
 the currencies differ. `zero_agreed_amount` does not depend on the currency, the
 status or the other rules: agreeing on 0 and charging 50,000 is two problems.
+
+The first four rules only need the event. `change_after_close` also needs the
+saved order: see [storage.md](storage.md).
 
 ## Repeated events
 
@@ -34,6 +38,8 @@ previous ones would take time proportional to its square.
 | F03 | Same key, different amount | Conflict |
 | F05 | Confirmed with no stock | `out_of_stock` |
 | F06 | Agreed 50,000, charged 55,000 | `amount_mismatch` |
+| F07 | Delivered, then an older update arrives | Still delivered, no review |
+| F10 | Cancelled, then a newer shipping update | Still cancelled, `change_after_close` |
 | F11 | Unexpected currency | `currency_mismatch` |
 | F13 | Delivered with no stock left | No review |
 | F14 | Agreed 50,000, charged 45,000 | `amount_mismatch` |
@@ -49,6 +55,7 @@ previous ones would take time proportional to its square.
 | F24 | Agreed 1, charged 1 | No review |
 | F25 | Agreed 0, charged 0, no stock | `zero_agreed_amount` and `out_of_stock` |
 | F26 | Agreed 0, charged 0, cancelled | `zero_agreed_amount` |
+| F27 | In transit, then an older cancellation arrives | Cancelled, `change_after_close` |
 
-Missing fields, late updates, invalid status changes, free-text notes and model
-failures (F04, F07 to F10 and F12) come with the API and the later milestones.
+Missing fields (F04) come with the API. Free-text notes and model failures (F08,
+F09 and F12) come with the later milestones.
