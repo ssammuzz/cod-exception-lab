@@ -35,6 +35,28 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
+      - run: ruff check
+      - run: ruff format --check
       # Fail if the PostgreSQL tests were skipped.
       - run: pytest | tee result.txt && ! grep -q skipped result.txt
         shell: bash
+
+  readme:
+    # The steps of the README, from a clean copy.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --wait
+      - name: Send the example twice and read the order
+        run: |
+          send() {
+            curl --silent --show-error --write-out ' %{http_code}\n' http://localhost:8000/events \
+              --header 'Content-Type: application/json' --data @examples/event.json
+          }
+          send | tee first.txt
+          send | tee second.txt
+          grep '"out_of_stock".* 201$' first.txt
+          grep '"out_of_stock".* 200$' second.txt
+          curl --fail http://localhost:8000/orders/order-001
+      - if: failure()
+        run: docker compose logs

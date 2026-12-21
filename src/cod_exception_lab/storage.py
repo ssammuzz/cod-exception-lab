@@ -127,9 +127,7 @@ def _lock_order(conn: Connection, event: OrderEvent) -> Order:
         (event.order_id, event.status, event.occurred_at),
     )
     with conn.cursor(row_factory=class_row(_order)) as cursor:
-        cursor.execute(
-            "SELECT * FROM orders WHERE order_id = %s FOR UPDATE", (event.order_id,)
-        )
+        cursor.execute("SELECT * FROM orders WHERE order_id = %s FOR UPDATE", (event.order_id,))
         return cursor.fetchone()
 
 

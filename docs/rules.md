@@ -35,7 +35,8 @@ previous ones would take time proportional to its square.
 | --- | --- | --- |
 | F01 | Confirmed, in stock, amounts match | No review |
 | F02 | Same event twice | One event kept |
-| F03 | Same key, different amount | Conflict |
+| F03 | Same key, different amount | Conflict. The API answers 409 |
+| F04 | A field is missing | The API answers 422 |
 | F05 | Confirmed with no stock | `out_of_stock` |
 | F06 | Agreed 50,000, charged 55,000 | `amount_mismatch` |
 | F07 | Delivered, then an older update arrives | Still delivered, no review |
@@ -57,5 +58,5 @@ previous ones would take time proportional to its square.
 | F26 | Agreed 0, charged 0, cancelled | `zero_agreed_amount` |
 | F27 | In transit, then an older cancellation arrives | Cancelled, `change_after_close` |
 
-Missing fields (F04) come with the API. Free-text notes and model failures (F08,
-F09 and F12) come with the later milestones.
+Free-text notes and model failures (F08, F09 and F12) come with the later
+milestones.
