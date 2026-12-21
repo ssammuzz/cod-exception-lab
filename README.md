@@ -7,8 +7,8 @@ a person to look at them before the package ships?
 
 In COD, the customer pays when the package arrives. A confirmed order with no
 stock, or a charge that differs from the agreed price, costs a failed delivery.
-I ran COD stores in Peru, Colombia and Mexico, and this project comes from the
-problems I had to solve by hand.
+I ran COD stores in Colombia, and this project comes from the problems I had to
+solve by hand.
 
 > **Status: just started.** The event model and its tests work. The classifier
 > is not implemented yet, and its tests are marked as pending. There is no API,
