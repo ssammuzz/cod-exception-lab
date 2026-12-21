@@ -84,5 +84,6 @@ print(sorted(classify_event(event)))
 
 ## AI assistance
 
-Claude wrote the code and tests so far, and its commits carry its name. The
-problem comes from my experience running COD stores.
+Claude wrote the code and tests so far, including the commits merged under my
+name. The pull requests say which changes it wrote. The problem comes from my
+experience running COD stores.
