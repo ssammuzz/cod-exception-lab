@@ -1,0 +1,26 @@
+# For trying the project on one computer. The API has no login, so it only
+# listens on localhost.
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cod_lab
+      POSTGRES_PASSWORD: local-only
+    healthcheck:
+      test: pg_isready -U postgres -d cod_lab
+      interval: 2s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:local-only@database:5432/cod_lab
+    ports:
+      - 127.0.0.1:8000:8000
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: python -c "import urllib.request as r; r.urlopen('http://localhost:8000/openapi.json')"
+      interval: 2s
+      retries: 30

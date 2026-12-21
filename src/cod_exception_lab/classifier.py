@@ -46,7 +46,5 @@ def deduplicate(events: Iterable[OrderEvent]) -> list[OrderEvent]:
     for event in events:
         first = seen.setdefault(event.key, event)
         if first != event:
-            raise EventConflictError(
-                f"{event.key} arrived twice with different content"
-            )
+            raise EventConflictError(f"{event.key} arrived twice with different content")
     return list(seen.values())
