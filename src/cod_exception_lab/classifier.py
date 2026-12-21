@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from enum import StrEnum
 
-from cod_exception_lab.events import OrderEvent
+from cod_exception_lab.events import OrderEvent, OrderStatus
 
 
 class ExceptionCode(StrEnum):
@@ -21,7 +21,15 @@ def classify_event(event: OrderEvent) -> set[ExceptionCode]:
 
     An empty set means that no review is needed.
     """
-    raise NotImplementedError
+    codes = set()
+    if event.status == OrderStatus.CONFIRMED and event.stock == 0:
+        codes.add(ExceptionCode.OUT_OF_STOCK)
+    if event.agreed_currency != event.charged_currency:
+        # Amounts in different currencies cannot be compared.
+        codes.add(ExceptionCode.CURRENCY_MISMATCH)
+    elif event.agreed_amount != event.charged_amount:
+        codes.add(ExceptionCode.AMOUNT_MISMATCH)
+    return codes
 
 
 def deduplicate(events: Iterable[OrderEvent]) -> list[OrderEvent]:
@@ -29,4 +37,11 @@ def deduplicate(events: Iterable[OrderEvent]) -> list[OrderEvent]:
 
     Raise ``EventConflictError`` if a key repeats with different content.
     """
-    raise NotImplementedError
+    seen: dict[tuple[str, str], OrderEvent] = {}
+    for event in events:
+        first = seen.setdefault(event.key, event)
+        if first != event:
+            raise EventConflictError(
+                f"{event.key} arrived twice with different content"
+            )
+    return list(seen.values())

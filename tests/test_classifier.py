@@ -1,9 +1,4 @@
-"""Expected behaviour of the classifier, written before the implementation.
-
-Each test is marked ``pending`` while its function raises NotImplementedError.
-Once the function exists, pytest reports the test as failed until the marker
-is removed, so a finished test cannot stay hidden.
-"""
+"""Expected behaviour of the rules in docs/rules.md. The IDs match its table."""
 
 import pytest
 
@@ -13,43 +8,65 @@ from cod_exception_lab.classifier import (
     classify_event,
     deduplicate,
 )
+from cod_exception_lab.events import OrderStatus
 from factories import make_event
 
-pending = pytest.mark.xfail(
-    raises=NotImplementedError,
-    strict=True,
-    reason="not implemented yet: remove @pending once it is",
-)
 
-
-@pending
 def test_f01_matching_order_needs_no_review():
     assert classify_event(make_event()) == set()
 
 
-@pending
 def test_f05_confirmed_order_without_stock():
     assert classify_event(make_event(stock=0)) == {ExceptionCode.OUT_OF_STOCK}
 
 
-@pending
 def test_f06_charge_differs_from_agreed_amount():
     event = make_event(agreed_amount=50_000, charged_amount=55_000)
     assert classify_event(event) == {ExceptionCode.AMOUNT_MISMATCH}
 
 
-@pending
 def test_f11_unexpected_currency():
     event = make_event(charged_currency="PEN")
     assert classify_event(event) == {ExceptionCode.CURRENCY_MISMATCH}
 
 
-@pending
+def test_f13_stock_only_matters_for_confirmed_orders():
+    event = make_event(status=OrderStatus.DELIVERED, stock=0)
+    assert classify_event(event) == set()
+
+
+def test_f14_charging_less_than_agreed_also_needs_review():
+    event = make_event(agreed_amount=50_000, charged_amount=45_000)
+    assert classify_event(event) == {ExceptionCode.AMOUNT_MISMATCH}
+
+
+def test_f15_amounts_are_not_compared_across_currencies():
+    event = make_event(charged_currency="PEN", charged_amount=45)
+    assert classify_event(event) == {ExceptionCode.CURRENCY_MISMATCH}
+
+
+def test_f16_one_event_can_break_two_rules():
+    event = make_event(stock=0, charged_amount=55_000)
+    assert classify_event(event) == {
+        ExceptionCode.OUT_OF_STOCK,
+        ExceptionCode.AMOUNT_MISMATCH,
+    }
+
+
 def test_f02_repeated_event_is_kept_once():
     assert deduplicate([make_event(), make_event()]) == [make_event()]
 
 
-@pending
 def test_f03_same_key_with_other_content_is_a_conflict():
     with pytest.raises(EventConflictError):
         deduplicate([make_event(), make_event(charged_amount=55_000)])
+
+
+def test_f17_same_event_id_from_two_sources_is_not_a_repeat():
+    events = [make_event(source="store-a"), make_event(source="store-b")]
+    assert deduplicate(events) == events
+
+
+def test_f18_first_arrivals_keep_their_order():
+    first, second = make_event(event_id="2"), make_event(event_id="1")
+    assert deduplicate([first, second, first]) == [first, second]

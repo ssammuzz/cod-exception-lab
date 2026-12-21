@@ -10,9 +10,8 @@ stock, or a charge that differs from the agreed price, costs a failed delivery.
 I ran COD stores in Colombia, and this project comes from the problems I had to
 solve by hand.
 
-> **Status: just started.** The event model and its tests work. The classifier
-> is not implemented yet, and its tests are marked as pending. There is no API,
-> database or AI component yet.
+> **Status: first milestone.** The rules and the deduplication work as Python
+> functions, with tests. There is no API, database or AI component yet.
 
 ## Question
 
@@ -33,21 +32,44 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Tests that wait for the classifier appear as `xfailed`.
+## Example
+
+```python
+from datetime import UTC, datetime
+
+from cod_exception_lab.classifier import classify_event
+from cod_exception_lab.events import OrderEvent, OrderStatus
+
+event = OrderEvent(
+    source="demo-store",
+    event_id="evt-001",
+    order_id="order-001",
+    status=OrderStatus.CONFIRMED,
+    occurred_at=datetime(2026, 12, 21, 12, 0, tzinfo=UTC),
+    agreed_amount=50_000,
+    agreed_currency="COP",
+    charged_amount=55_000,
+    charged_currency="COP",
+    stock=0,
+)
+
+print(sorted(classify_event(event)))
+# [<ExceptionCode.AMOUNT_MISMATCH: 'amount_mismatch'>, <ExceptionCode.OUT_OF_STOCK: 'out_of_stock'>]
+```
 
 ## What is here
 
 | Path | Contents |
 | --- | --- |
 | `src/cod_exception_lab/events.py` | The order event and its validation |
-| `src/cod_exception_lab/classifier.py` | Classifier interface, not implemented yet |
-| `docs/rules.md` | The three review rules and the planned test cases |
+| `src/cod_exception_lab/classifier.py` | The three rules and the deduplication |
+| `docs/rules.md` | What each rule means, and the test cases |
 | `tests/` | Tests, with synthetic data only |
 
 ## Plan
 
 - [x] Event model, first three rules, continuous integration
-- [ ] Rules-only classifier and deduplication
+- [x] Rules-only classifier and deduplication
 - [ ] PostgreSQL storage that is safe when an event arrives twice
 - [ ] HTTP API with FastAPI
 - [ ] Evaluation set and rules-only baseline
@@ -62,5 +84,5 @@ Tests that wait for the classifier appear as `xfailed`.
 
 ## AI assistance
 
-The initial structure, event model and first tests were written with Claude.
-Later AI-assisted changes will say so in the commit or pull request.
+Claude wrote the code and tests so far, and its commits carry its name. The
+problem comes from my experience running COD stores.
