@@ -19,16 +19,26 @@ Stores and couriers can deliver the same webhook more than once.
 - Same `(source, event_id)` and different content: a conflict. Raise an error
   instead of guessing which version is right.
 
-## Planned test cases
+Each event is looked up in a dictionary by its key, so checking a batch takes
+time proportional to the number of events. Comparing every event with all the
+previous ones would take time proportional to its square.
 
-| ID | Case | Expected result | Status |
-| --- | --- | --- | --- |
-| F01 | Confirmed, in stock, amounts match | No review | Test written |
-| F02 | Same event twice | One event kept | Test written |
-| F03 | Same key, different amount | Conflict | Test written |
-| F05 | Confirmed with no stock | `out_of_stock` | Test written |
-| F06 | Agreed 50,000, charged 55,000 | `amount_mismatch` | Test written |
-| F11 | Unexpected currency | `currency_mismatch` | Test written |
+## Test cases
+
+| ID | Case | Expected result |
+| --- | --- | --- |
+| F01 | Confirmed, in stock, amounts match | No review |
+| F02 | Same event twice | One event kept |
+| F03 | Same key, different amount | Conflict |
+| F05 | Confirmed with no stock | `out_of_stock` |
+| F06 | Agreed 50,000, charged 55,000 | `amount_mismatch` |
+| F11 | Unexpected currency | `currency_mismatch` |
+| F13 | Delivered with no stock left | No review |
+| F14 | Agreed 50,000, charged 45,000 | `amount_mismatch` |
+| F15 | Different currency and different number | Only `currency_mismatch` |
+| F16 | No stock and wrong amount | Both codes |
+| F17 | Same `event_id` from two sources | Two events kept |
+| F18 | Several events, one repeated | First arrivals, in order |
 
 Missing fields, late updates, invalid status changes, free-text notes and model
 failures (F04, F07 to F10 and F12) come with the API and the later milestones.
