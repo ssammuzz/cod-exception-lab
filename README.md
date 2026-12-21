@@ -10,8 +10,8 @@ stock, or a charge that differs from the agreed price, costs a failed delivery.
 I ran COD stores in Colombia, and this project comes from the problems I had to
 solve by hand.
 
-> **Status: first milestone.** The rules and the deduplication work as Python
-> functions, with tests. There is no API, database or AI component yet.
+> **Status: second milestone.** The rules work, and events are saved in
+> PostgreSQL. There is no API or AI component yet.
 
 ## Question
 
@@ -29,6 +29,14 @@ cd cod-exception-lab
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
+pytest
+```
+
+The PostgreSQL tests are skipped unless you give them an empty database. They
+delete its contents:
+
+```bash
+export TEST_DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/cod_lab_test
 pytest
 ```
 
@@ -62,15 +70,17 @@ print(sorted(classify_event(event)))
 | Path | Contents |
 | --- | --- |
 | `src/cod_exception_lab/events.py` | The order event and its validation |
-| `src/cod_exception_lab/classifier.py` | The four rules and the deduplication |
+| `src/cod_exception_lab/classifier.py` | The rules that only need the event |
+| `src/cod_exception_lab/storage.py` | Saving events and order statuses in PostgreSQL |
 | `docs/rules.md` | What each rule means, and the test cases |
+| `docs/storage.md` | How repeated, late and simultaneous events are saved |
 | `tests/` | Tests, with synthetic data only |
 
 ## Plan
 
 - [x] Event model, rules, continuous integration
 - [x] Rules-only classifier and deduplication
-- [ ] PostgreSQL storage that is safe when an event arrives twice
+- [x] PostgreSQL storage that is safe when an event arrives twice
 - [ ] HTTP API with FastAPI
 - [ ] Evaluation set and rules-only baseline
 - [ ] Read-only agent, compared against the baseline
