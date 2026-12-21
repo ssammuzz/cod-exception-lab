@@ -62,13 +62,13 @@ print(sorted(classify_event(event)))
 | Path | Contents |
 | --- | --- |
 | `src/cod_exception_lab/events.py` | The order event and its validation |
-| `src/cod_exception_lab/classifier.py` | The three rules and the deduplication |
+| `src/cod_exception_lab/classifier.py` | The four rules and the deduplication |
 | `docs/rules.md` | What each rule means, and the test cases |
 | `tests/` | Tests, with synthetic data only |
 
 ## Plan
 
-- [x] Event model, first three rules, continuous integration
+- [x] Event model, rules, continuous integration
 - [x] Rules-only classifier and deduplication
 - [ ] PostgreSQL storage that is safe when an event arrives twice
 - [ ] HTTP API with FastAPI
