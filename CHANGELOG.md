@@ -1,5 +1,15 @@
 # Changes
 
+## 0.3.0
+
+- [The report](docs/evaluation.md) of the comparison between rules and AI: six configurations, 168
+  orders written without seeing the rules, two models and three repeats.
+- A dashboard that opens from the disk, without a server, a key or a model.
+- A projection of costs with assumptions that anybody can change.
+- **Fixed:** the rules and the model read the times in UTC, so a message of the evening could look like
+  one of the next day. `TIME_ZONE` says where the store is. The rules, the filter and the prompt did
+  not change.
+
 ## 0.2.0
 
 - Orders have details and messages, and rules for Spanish text look for eight more reasons.

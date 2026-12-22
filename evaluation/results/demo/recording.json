@@ -1,0 +1,476 @@
+{
+ "recorded_at": "2026-12-22T16:29:43Z",
+ "version": "0.3.0",
+ "steps": [
+  {
+   "note": "The store sends the order",
+   "role": "store",
+   "request": "POST /events",
+   "status": 201,
+   "answer": {
+    "review": [
+     "out_of_stock"
+    ]
+   }
+  },
+  {
+   "note": "And its details",
+   "role": "store",
+   "request": "PUT /orders/e007/details",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the store",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the customer",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "The same event arrives again",
+   "role": "store",
+   "request": "POST /events",
+   "status": 200,
+   "answer": {
+    "review": [
+     "out_of_stock"
+    ]
+   }
+  },
+  {
+   "note": "Same key, another amount",
+   "role": "store",
+   "request": "POST /events",
+   "status": 409,
+   "answer": {
+    "detail": "('synthetic', 'e007-1') was already used with other content"
+   }
+  },
+  {
+   "note": "Rules are enough",
+   "role": "reviewer",
+   "request": "POST /orders/e007/reviews",
+   "status": 201,
+   "answer": {
+    "needs_review": true,
+    "reasons": [
+     "out_of_stock"
+    ],
+    "summary": "",
+    "model_use": "not_needed",
+    "model": ""
+   }
+  },
+  {
+   "note": "A person decides",
+   "role": "reviewer",
+   "request": "POST /orders/e007/decisions",
+   "status": 201,
+   "answer": {}
+  },
+  {
+   "note": "The store sends the order",
+   "role": "store",
+   "request": "POST /events",
+   "status": 201,
+   "answer": {
+    "review": []
+   }
+  },
+  {
+   "note": "And its details",
+   "role": "store",
+   "request": "PUT /orders/e142/details",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the store",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the customer",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A simple confirmation",
+   "role": "reviewer",
+   "request": "POST /orders/e142/reviews",
+   "status": 201,
+   "answer": {
+    "needs_review": false,
+    "reasons": [],
+    "summary": "",
+    "model_use": "not_needed",
+    "model": ""
+   }
+  },
+  {
+   "note": "A person decides",
+   "role": "reviewer",
+   "request": "POST /orders/e142/decisions",
+   "status": 201,
+   "answer": {}
+  },
+  {
+   "note": "The store sends the order",
+   "role": "store",
+   "request": "POST /events",
+   "status": 201,
+   "answer": {
+    "review": []
+   }
+  },
+  {
+   "note": "And its details",
+   "role": "store",
+   "request": "PUT /orders/e138/details",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the store",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the customer",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "The model reads the messages",
+   "role": "reviewer",
+   "request": "POST /orders/e138/reviews",
+   "status": 201,
+   "answer": {
+    "needs_review": true,
+    "reasons": [
+     "product_change"
+    ],
+    "summary": "The customer realized they have a Redmi Note 13, not the registered Note 12, and wants the tempered glass for the Note 13 instead.",
+    "model_use": "answered",
+    "model": "qwen4-35b"
+   }
+  },
+  {
+   "note": "Nothing changed since then",
+   "role": "reviewer",
+   "request": "POST /orders/e138/reviews",
+   "status": 200,
+   "answer": {
+    "needs_review": true,
+    "reasons": [
+     "product_change"
+    ],
+    "summary": "The customer realized they have a Redmi Note 13, not the registered Note 12, and wants the tempered glass for the Note 13 instead.",
+    "model_use": "answered",
+    "model": "qwen4-35b"
+   }
+  },
+  {
+   "note": "A person decides",
+   "role": "reviewer",
+   "request": "POST /orders/e138/decisions",
+   "status": 201,
+   "answer": {}
+  },
+  {
+   "note": "The store sends the order",
+   "role": "store",
+   "request": "POST /events",
+   "status": 201,
+   "answer": {
+    "review": []
+   }
+  },
+  {
+   "note": "And its details",
+   "role": "store",
+   "request": "PUT /orders/e020/details",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the store",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "A message of the customer",
+   "role": "store",
+   "request": "POST /messages",
+   "status": 204,
+   "answer": null
+  },
+  {
+   "note": "Simulated: the model does not answer",
+   "role": "reviewer",
+   "request": "POST /orders/e020/reviews",
+   "status": 201,
+   "answer": {
+    "needs_review": false,
+    "reasons": [],
+    "summary": "",
+    "model_use": "failed",
+    "model": "qwen4-35b"
+   }
+  },
+  {
+   "note": "It works again",
+   "role": "reviewer",
+   "request": "POST /orders/e020/reviews",
+   "status": 201,
+   "answer": {
+    "needs_review": true,
+    "reasons": [
+     "customer_cancels"
+    ],
+    "summary": "The customer wants to cancel the order because the relationship ended, and the order is still open.",
+    "model_use": "answered",
+    "model": "qwen4-35b"
+   }
+  },
+  {
+   "note": "The store tries to read an order",
+   "role": "store",
+   "request": "GET /orders/e020",
+   "status": 403,
+   "answer": {
+    "detail": "Only for the role reviewer"
+   }
+  },
+  {
+   "note": "Is the service working?",
+   "role": "store",
+   "request": "GET /health",
+   "status": 200,
+   "answer": {
+    "database": "ok",
+    "model": "set"
+   }
+  }
+ ],
+ "audit": [
+  {
+   "entry_id": 1,
+   "at": "2026-12-22T11:29:43.169590-05:00",
+   "actor": "demo-store",
+   "action": "save event",
+   "order_id": "e007",
+   "result": "confirmed"
+  },
+  {
+   "entry_id": 2,
+   "at": "2026-12-22T11:29:43.178370-05:00",
+   "actor": "demo-store",
+   "action": "save details",
+   "order_id": "e007",
+   "result": "ok"
+  },
+  {
+   "entry_id": 3,
+   "at": "2026-12-22T11:29:43.185074-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e007",
+   "result": "store"
+  },
+  {
+   "entry_id": 4,
+   "at": "2026-12-22T11:29:43.190673-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e007",
+   "result": "customer"
+  },
+  {
+   "entry_id": 5,
+   "at": "2026-12-22T11:29:43.215766-05:00",
+   "actor": "demo-reviewer",
+   "action": "review order",
+   "order_id": "e007",
+   "result": "review, not_needed"
+  },
+  {
+   "entry_id": 6,
+   "at": "2026-12-22T11:29:43.223342-05:00",
+   "actor": "demo-reviewer",
+   "action": "decide",
+   "order_id": "e007",
+   "result": "hold"
+  },
+  {
+   "entry_id": 7,
+   "at": "2026-12-22T11:29:43.228678-05:00",
+   "actor": "demo-store",
+   "action": "save event",
+   "order_id": "e142",
+   "result": "confirmed"
+  },
+  {
+   "entry_id": 8,
+   "at": "2026-12-22T11:29:43.234610-05:00",
+   "actor": "demo-store",
+   "action": "save details",
+   "order_id": "e142",
+   "result": "ok"
+  },
+  {
+   "entry_id": 9,
+   "at": "2026-12-22T11:29:43.239398-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e142",
+   "result": "store"
+  },
+  {
+   "entry_id": 10,
+   "at": "2026-12-22T11:29:43.243957-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e142",
+   "result": "customer"
+  },
+  {
+   "entry_id": 11,
+   "at": "2026-12-22T11:29:43.251344-05:00",
+   "actor": "demo-reviewer",
+   "action": "review order",
+   "order_id": "e142",
+   "result": "no review, not_needed"
+  },
+  {
+   "entry_id": 12,
+   "at": "2026-12-22T11:29:43.258464-05:00",
+   "actor": "demo-reviewer",
+   "action": "decide",
+   "order_id": "e142",
+   "result": "ship"
+  },
+  {
+   "entry_id": 13,
+   "at": "2026-12-22T11:29:43.263327-05:00",
+   "actor": "demo-store",
+   "action": "save event",
+   "order_id": "e138",
+   "result": "confirmed"
+  },
+  {
+   "entry_id": 14,
+   "at": "2026-12-22T11:29:43.268766-05:00",
+   "actor": "demo-store",
+   "action": "save details",
+   "order_id": "e138",
+   "result": "ok"
+  },
+  {
+   "entry_id": 15,
+   "at": "2026-12-22T11:29:43.273815-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e138",
+   "result": "store"
+  },
+  {
+   "entry_id": 16,
+   "at": "2026-12-22T11:29:43.278336-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e138",
+   "result": "customer"
+  },
+  {
+   "entry_id": 17,
+   "at": "2026-12-22T11:29:43.284511-05:00",
+   "actor": "demo-reviewer",
+   "action": "review order",
+   "order_id": "e138",
+   "result": "review, answered"
+  },
+  {
+   "entry_id": 18,
+   "at": "2026-12-22T11:29:43.296291-05:00",
+   "actor": "demo-reviewer",
+   "action": "decide",
+   "order_id": "e138",
+   "result": "hold"
+  },
+  {
+   "entry_id": 19,
+   "at": "2026-12-22T11:29:43.301499-05:00",
+   "actor": "demo-store",
+   "action": "save event",
+   "order_id": "e020",
+   "result": "confirmed"
+  },
+  {
+   "entry_id": 20,
+   "at": "2026-12-22T11:29:43.307173-05:00",
+   "actor": "demo-store",
+   "action": "save details",
+   "order_id": "e020",
+   "result": "ok"
+  },
+  {
+   "entry_id": 21,
+   "at": "2026-12-22T11:29:43.312056-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e020",
+   "result": "store"
+  },
+  {
+   "entry_id": 22,
+   "at": "2026-12-22T11:29:43.318176-05:00",
+   "actor": "demo-store",
+   "action": "save message",
+   "order_id": "e020",
+   "result": "customer"
+  },
+  {
+   "entry_id": 23,
+   "at": "2026-12-22T11:29:43.323941-05:00",
+   "actor": "demo-reviewer",
+   "action": "review order",
+   "order_id": "e020",
+   "result": "no review, failed"
+  },
+  {
+   "entry_id": 24,
+   "at": "2026-12-22T11:29:43.330480-05:00",
+   "actor": "demo-reviewer",
+   "action": "review order",
+   "order_id": "e020",
+   "result": "review, answered"
+  },
+  {
+   "entry_id": 25,
+   "at": "2026-12-22T11:29:43.335752-05:00",
+   "actor": "demo-store",
+   "action": "GET /orders/{order_id}",
+   "order_id": "",
+   "result": "denied"
+  }
+ ]
+}

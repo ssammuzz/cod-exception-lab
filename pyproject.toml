@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cod-exception-lab"
-version = "0.2.0"
+version = "0.3.0"
 description = "Detecting exceptions in cash-on-delivery order events, using synthetic data."
 readme = "README.md"
 license = "MIT"
@@ -37,7 +37,18 @@ line-length = 100
 select = ["B", "E", "F", "I", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cod_exception_lab", "dataset", "factories"]
+known-first-party = [
+    "cod_exception_lab",
+    "charts",
+    "dashboard_data",
+    "dataset",
+    "economics",
+    "factories",
+    "metrics",
+    "summary",
+    "tables",
+    "variants",
+]
 
 [tool.mypy]
 files = ["src", "evaluation"]

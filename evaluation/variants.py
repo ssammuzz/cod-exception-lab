@@ -5,7 +5,6 @@ protocol.md.
 """
 
 import json
-import time
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -49,7 +48,6 @@ class Results:
     ambiguous: set[str]
     rule_reasons: dict[str, list[str]]
     text_reasons: dict[str, list[str]]
-    rule_seconds: dict[str, float]
 
 
 def load_answers(files: Iterable[Path]) -> tuple[list[dict], dict[str, dict[int, dict]]]:
@@ -83,11 +81,7 @@ def decide(data: str, files: Iterable[Path], names: Mapping[str, str]) -> Result
     orders = load_orders(data)
     settings, models = load_answers(files)
     required = {order_id: required_reviews(order) for order_id, order in orders.items()}
-    seconds, text = {}, {}
-    for order_id, order in orders.items():
-        start = time.perf_counter()
-        text[order_id] = text_reviews(order)
-        seconds[order_id] = time.perf_counter() - start
+    text = {order_id: text_reviews(order) for order_id, order in orders.items()}
     rules = {order_id: bool(required[order_id]) for order_id in orders}
     improved = {order_id: rules[order_id] or bool(text[order_id]) for order_id in orders}
     ambiguous = {order_id for order_id, order in orders.items() if is_ambiguous(order)}
@@ -127,5 +121,4 @@ def decide(data: str, files: Iterable[Path], names: Mapping[str, str]) -> Result
         ambiguous,
         {order_id: sorted(codes) for order_id, codes in required.items()},
         {order_id: sorted(codes) for order_id, codes in text.items()},
-        seconds,
     )
