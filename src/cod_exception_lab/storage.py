@@ -4,12 +4,14 @@ Saving is safe when an event arrives twice, late, or at the same time as others.
 The decisions are explained in docs/storage.md.
 """
 
+from collections.abc import Callable, Sequence
 from dataclasses import astuple, dataclass, fields
 from datetime import datetime
 from importlib.resources import files
+from typing import Any
 
-from psycopg import Connection
-from psycopg.rows import class_row, dict_row
+from psycopg import Connection, Cursor
+from psycopg.rows import dict_row
 
 from cod_exception_lab.classifier import (
     EventConflictError,
@@ -17,8 +19,7 @@ from cod_exception_lab.classifier import (
     classify_event,
 )
 from cod_exception_lab.events import OrderEvent, OrderStatus
-
-CLOSED = {OrderStatus.DELIVERED, OrderStatus.CANCELLED}
+from cod_exception_lab.orders import CLOSED
 
 _COLUMNS = ", ".join(field.name for field in fields(OrderEvent))
 _PLACEHOLDERS = ", ".join(["%s"] * len(fields(OrderEvent)))
@@ -38,12 +39,23 @@ class SavedEvent:
 
 
 def create_tables(conn: Connection) -> None:
-    """Create the tables if they do not exist."""
-    schema = files("cod_exception_lab").joinpath("schema.sql").read_text("utf-8")
+    """Apply the files of ``migrations/`` that this database does not have yet."""
+    migrations = sorted(
+        (file for file in files("cod_exception_lab").joinpath("migrations").iterdir()),
+        key=lambda file: file.name,
+    )
     with conn.transaction():
-        # Two processes starting together would fail creating the same table.
+        # Two processes starting together would apply the same file twice.
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('cod_exception_lab'))")
-        conn.execute(schema)
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS migrations"
+            " (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())"
+        )
+        applied = {name for (name,) in conn.execute("SELECT name FROM migrations")}
+        for file in migrations:
+            if file.name.endswith(".sql") and file.name not in applied:
+                conn.execute(file.read_text("utf-8"))
+                conn.execute("INSERT INTO migrations (name) VALUES (%s)", (file.name,))
 
 
 def save_event(conn: Connection, event: OrderEvent) -> SavedEvent:
@@ -75,7 +87,7 @@ def save_event(conn: Connection, event: OrderEvent) -> SavedEvent:
 
 
 def get_order(conn: Connection, order_id: str) -> Order | None:
-    with conn.cursor(row_factory=class_row(_order)) as cursor:
+    with conn.cursor(row_factory=_order_row) as cursor:
         cursor.execute("SELECT * FROM orders WHERE order_id = %s", (order_id,))
         return cursor.fetchone()
 
@@ -89,6 +101,16 @@ def get_events(conn: Connection, order_id: str) -> list[dict]:
             (order_id,),
         )
         return cursor.fetchall()
+
+
+def full_events(conn: Connection, order_id: str) -> list[OrderEvent]:
+    with conn.cursor(row_factory=dict_row) as cursor:
+        cursor.execute(f"SELECT {_COLUMNS} FROM events WHERE order_id = %s", (order_id,))
+        return [_event(row) for row in cursor]
+
+
+def _event(row: dict[str, Any]) -> OrderEvent:
+    return OrderEvent(**{**row, "status": OrderStatus(row["status"])})
 
 
 def _sets_status(order: Order, event: OrderEvent) -> bool:
@@ -111,11 +133,13 @@ def _changes_after_close(conn: Connection, order: Order, event: OrderEvent) -> b
         return True
     if event.status not in CLOSED:
         return False
-    [later_change] = conn.execute(
-        "SELECT EXISTS (SELECT FROM events"
-        " WHERE order_id = %s AND occurred_at > %s AND status <> %s)",
-        (event.order_id, event.occurred_at, event.status),
-    ).fetchone()
+    [later_change] = only(
+        conn.execute(
+            "SELECT EXISTS (SELECT FROM events"
+            " WHERE order_id = %s AND occurred_at > %s AND status <> %s)",
+            (event.order_id, event.occurred_at, event.status),
+        )
+    )
     return later_change
 
 
@@ -126,9 +150,9 @@ def _lock_order(conn: Connection, event: OrderEvent) -> Order:
         " ON CONFLICT DO NOTHING",
         (event.order_id, event.status, event.occurred_at),
     )
-    with conn.cursor(row_factory=class_row(_order)) as cursor:
+    with conn.cursor(row_factory=_order_row) as cursor:
         cursor.execute("SELECT * FROM orders WHERE order_id = %s FOR UPDATE", (event.order_id,))
-        return cursor.fetchone()
+        return only(cursor)
 
 
 def _first_result(conn: Connection, event: OrderEvent) -> SavedEvent:
@@ -137,12 +161,24 @@ def _first_result(conn: Connection, event: OrderEvent) -> SavedEvent:
             f"SELECT {_COLUMNS}, review FROM events WHERE source = %s AND event_id = %s",
             event.key,
         )
-        row = cursor.fetchone()
+        row = only(cursor)
     review = [ExceptionCode(code) for code in row.pop("review")]
-    if OrderEvent(**row | {"status": OrderStatus(row["status"])}) != event:
+    if _event(row) != event:
         raise EventConflictError(f"{event.key} was already used with other content")
     return SavedEvent(review, repeated=True)
 
 
-def _order(order_id: str, status: str, updated_at: datetime) -> Order:
-    return Order(order_id, OrderStatus(status), updated_at)
+def only[Row](cursor: Cursor[Row]) -> Row:
+    """The row of a query that always has one."""
+    row = cursor.fetchone()
+    if row is None:
+        raise LookupError("the query should have returned a row")
+    return row
+
+
+def _order_row(cursor: Cursor[Any]) -> Callable[[Sequence[Any]], Order]:
+    def make(values: Sequence[Any]) -> Order:
+        order_id, status, updated_at = values
+        return Order(order_id, OrderStatus(status), updated_at)
+
+    return make

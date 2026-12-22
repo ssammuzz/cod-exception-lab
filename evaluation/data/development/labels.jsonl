@@ -1,0 +1,60 @@
+{"id": "d001", "needs_review": false, "reasons": [], "why": "The condition was met: the ordered one is blue.", "group": "hard_negative", "family": "condition_met", "country": "MX"}
+{"id": "d002", "needs_review": true, "reasons": ["out_of_stock"], "why": "The order is confirmed and there is no stock.", "group": "deterministic", "family": "no_stock", "country": "CO"}
+{"id": "d003", "needs_review": false, "reasons": [], "why": "There is stock and the customer confirms.", "group": "hard_negative", "family": "past_stock_worry", "country": "PE"}
+{"id": "d004", "needs_review": true, "reasons": ["address_change"], "why": "The customer wants it at work, which is another address.", "group": "semantic", "family": "new_address", "country": "MX"}
+{"id": "d005", "needs_review": false, "reasons": [], "why": "The customer confirms, with a typo.", "group": "normal", "family": "plain_confirmation", "country": "MX"}
+{"id": "d006", "needs_review": true, "reasons": ["price_dispute"], "why": "The store agreed on a discount that is not in the order.", "group": "semantic", "family": "discount_not_registered", "country": "CO"}
+{"id": "d007", "needs_review": true, "reasons": ["date_change"], "why": "The customer cannot receive it on the registered date.", "group": "semantic", "family": "travelling", "country": "CO"}
+{"id": "d008", "needs_review": true, "reasons": ["customer_cancels"], "why": "The customer bought it in another place, and the order is on its way.", "group": "semantic", "family": "bought_it_elsewhere", "country": "MX"}
+{"id": "d009", "needs_review": true, "reasons": ["supply_problem"], "why": "The order is for 3 units and there are 2.", "group": "edge", "family": "not_enough_units", "country": "PE"}
+{"id": "d010", "needs_review": true, "reasons": ["supply_problem"], "why": "The supplier will have it after the registered date.", "group": "semantic", "family": "supplier_late", "country": "CO"}
+{"id": "d011", "needs_review": false, "reasons": [], "why": "The order already has the two units.", "group": "hard_negative", "family": "change_already_applied", "country": "CO"}
+{"id": "d012", "needs_review": false, "reasons": [], "why": "The price that the customer mentions is the agreed one.", "group": "hard_negative", "family": "same_price", "country": "PE"}
+{"id": "d013", "needs_review": true, "reasons": ["supply_problem"], "why": "The supplier does not have the ordered size.", "group": "semantic", "family": "size_ran_out", "country": "MX"}
+{"id": "d014", "needs_review": false, "reasons": [], "why": "The order is already cancelled, as the customer wants.", "group": "hard_negative", "family": "closed_as_wanted", "country": "CO"}
+{"id": "d015", "needs_review": true, "reasons": ["change_after_close"], "why": "The order was cancelled and then it started to move.", "group": "deterministic", "family": "moves_after_cancelling", "country": "MX"}
+{"id": "d016", "needs_review": false, "reasons": [], "why": "It is the same address with a reference.", "group": "hard_negative", "family": "same_address", "country": "MX"}
+{"id": "d017", "needs_review": true, "reasons": ["price_dispute"], "why": "The customer expects a price lower than the agreed one.", "group": "semantic", "family": "price_from_the_ad", "country": "PE"}
+{"id": "d018", "needs_review": false, "reasons": [], "why": "There are exactly the 2 units of the order.", "group": "edge", "family": "exact_units", "country": "MX"}
+{"id": "d019", "needs_review": false, "reasons": [], "why": "The last word is that the customer wants it.", "group": "hard_negative", "family": "cancels_then_wants_it", "country": "CO"}
+{"id": "d020", "needs_review": true, "reasons": ["unclear"], "why": "A change was requested and nobody has confirmed it.", "group": "ambiguous", "family": "waiting_for_a_change", "country": "CO"}
+{"id": "d021", "needs_review": false, "reasons": [], "why": "They are instructions for the courier.", "group": "hard_negative", "family": "courier_instructions", "country": "MX"}
+{"id": "d022", "needs_review": false, "reasons": [], "why": "The registered date fits what the customer needs.", "group": "hard_negative", "family": "fits_registered_date", "country": "PE"}
+{"id": "d023", "needs_review": true, "reasons": ["amount_mismatch", "zero_agreed_amount"], "why": "The agreed price is missing and there is a charge.", "group": "deterministic", "family": "missing_price", "country": "PE"}
+{"id": "d024", "needs_review": false, "reasons": [], "why": "The variant that ran out is not the ordered one.", "group": "hard_negative", "family": "other_variant_out", "country": "PE"}
+{"id": "d025", "needs_review": false, "reasons": [], "why": "The ordered variant is available again.", "group": "hard_negative", "family": "restocked", "country": "MX"}
+{"id": "d026", "needs_review": true, "reasons": ["amount_mismatch"], "why": "The charge is $50 lower than agreed.", "group": "deterministic", "family": "charge_lower", "country": "MX"}
+{"id": "d027", "needs_review": true, "reasons": ["product_change"], "why": "The customer confirms and adds a product that is not in the order.", "group": "semantic", "family": "adds_a_product", "country": "MX"}
+{"id": "d028", "needs_review": false, "reasons": [], "why": "The supplier confirms that it ships.", "group": "normal", "family": "supplier_ready", "country": "PE"}
+{"id": "d029", "needs_review": true, "reasons": ["unclear"], "why": "The customer has not decided, although the order says confirmed.", "group": "ambiguous", "family": "asks_at_home", "country": "PE"}
+{"id": "d030", "needs_review": true, "reasons": ["quantity_change"], "why": "The customer wants 3 units and the order has 1.", "group": "semantic", "family": "more_units", "country": "PE"}
+{"id": "d031", "needs_review": false, "reasons": [], "why": "The customer confirms the registered order.", "group": "normal", "family": "plain_confirmation", "country": "PE"}
+{"id": "d032", "needs_review": false, "reasons": [], "why": "Nothing is wrong and there are no messages.", "group": "normal", "family": "no_messages", "country": "CO"}
+{"id": "d033", "needs_review": false, "reasons": [], "why": "The question about the delivery was answered and nothing changes.", "group": "normal", "family": "question_answered", "country": "PE"}
+{"id": "d034", "needs_review": false, "reasons": [], "why": "The customer confirms the registered order.", "group": "normal", "family": "plain_confirmation", "country": "CO"}
+{"id": "d035", "needs_review": false, "reasons": [], "why": "The cancellation was of another order.", "group": "hard_negative", "family": "other_order_cancelled", "country": "CO"}
+{"id": "d036", "needs_review": true, "reasons": ["product_change"], "why": "The customer only accepts beige and the order is for black.", "group": "semantic", "family": "condition_not_met", "country": "CO"}
+{"id": "d037", "needs_review": true, "reasons": ["amount_mismatch"], "why": "The charge is one peso higher than the agreed price.", "group": "edge", "family": "one_peso_more", "country": "CO"}
+{"id": "d038", "needs_review": false, "reasons": [], "why": "The customer confirms the registered order.", "group": "normal", "family": "plain_confirmation", "country": "MX"}
+{"id": "d039", "needs_review": true, "reasons": ["currency_mismatch"], "why": "The price is in soles and the charge in Colombian pesos.", "group": "deterministic", "family": "other_currency", "country": "PE"}
+{"id": "d040", "needs_review": false, "reasons": [], "why": "The question about the payment was answered and the customer confirms.", "group": "normal", "family": "question_answered", "country": "MX"}
+{"id": "d041", "needs_review": false, "reasons": [], "why": "The order is still pending, so waiting for the answer is normal.", "group": "normal", "family": "waiting_for_answer", "country": "CO"}
+{"id": "d042", "needs_review": false, "reasons": [], "why": "The customer asks about future changes and confirms the registered size.", "group": "hard_negative", "family": "return_policy", "country": "CO"}
+{"id": "d043", "needs_review": true, "reasons": ["customer_cancels", "out_of_stock"], "why": "There is no stock and the customer cancels.", "group": "multiple", "family": "no_stock_and_cancels", "country": "CO"}
+{"id": "d044", "needs_review": false, "reasons": [], "why": "The order was delivered and the customer is happy.", "group": "normal", "family": "thanks_after_delivery", "country": "CO"}
+{"id": "d045", "needs_review": true, "reasons": ["unclear"], "why": "The person does not recognize the order.", "group": "ambiguous", "family": "does_not_recognize_it", "country": "MX"}
+{"id": "d046", "needs_review": true, "reasons": ["customer_cancels"], "why": "The customer no longer wants the order, and it is still confirmed.", "group": "semantic", "family": "says_no_longer_wants_it", "country": "CO"}
+{"id": "d047", "needs_review": true, "reasons": ["customer_cancels"], "why": "The customer no longer wants the order.", "group": "semantic", "family": "unexpected_expense", "country": "PE"}
+{"id": "d048", "needs_review": true, "reasons": ["date_change"], "why": "The registered date is two days earlier than the customer can receive it.", "group": "edge", "family": "date_that_does_not_fit", "country": "MX"}
+{"id": "d049", "needs_review": true, "reasons": ["supply_problem"], "why": "What the supplier has is not what the customer ordered.", "group": "semantic", "family": "supplier_says_other_model", "country": "PE"}
+{"id": "d050", "needs_review": false, "reasons": [], "why": "The customer asks to keep the order.", "group": "hard_negative", "family": "asks_not_to_cancel", "country": "PE"}
+{"id": "d051", "needs_review": false, "reasons": [], "why": "It is a question about the return policy, and the customer confirms.", "group": "hard_negative", "family": "return_policy", "country": "MX"}
+{"id": "d052", "needs_review": true, "reasons": ["amount_mismatch", "out_of_stock"], "why": "There is no stock and the charge is higher than agreed.", "group": "deterministic", "family": "two_rules", "country": "CO"}
+{"id": "d053", "needs_review": true, "reasons": ["amount_mismatch"], "why": "The charge is S/ 10 higher than agreed.", "group": "deterministic", "family": "charge_higher", "country": "PE"}
+{"id": "d054", "needs_review": true, "reasons": ["unclear"], "why": "The customer has not decided.", "group": "ambiguous", "family": "undecided", "country": "CO"}
+{"id": "d055", "needs_review": false, "reasons": [], "why": "The 12th is the registered date.", "group": "edge", "family": "date_that_fits", "country": "PE"}
+{"id": "d056", "needs_review": true, "reasons": ["product_change"], "why": "The customer wants another size.", "group": "semantic", "family": "other_size", "country": "PE"}
+{"id": "d057", "needs_review": true, "reasons": ["address_change", "amount_mismatch"], "why": "The charge is higher than agreed and the address is another one.", "group": "multiple", "family": "charge_and_address", "country": "MX"}
+{"id": "d058", "needs_review": true, "reasons": ["zero_agreed_amount"], "why": "The agreed price is 0, so it is probably missing.", "group": "deterministic", "family": "missing_price", "country": "CO"}
+{"id": "d059", "needs_review": true, "reasons": ["date_change", "quantity_change"], "why": "The customer wants 2 units and another week.", "group": "multiple", "family": "units_and_date", "country": "PE"}
+{"id": "d060", "needs_review": false, "reasons": [], "why": "There is no stock left, but the order was already delivered.", "group": "edge", "family": "delivered_last_unit", "country": "CO"}

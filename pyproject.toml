@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cod-exception-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Detecting exceptions in cash-on-delivery order events, using synthetic data."
 readme = "README.md"
 license = "MIT"
@@ -17,16 +17,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["httpx2>=2", "pytest>=8", "ruff>=0.14"]
+dev = ["httpx2>=2", "hypothesis>=6", "mypy>=1.18", "pytest>=8", "ruff>=0.14"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-cod_exception_lab = ["schema.sql"]
+cod_exception_lab = ["prompt.txt", "migrations/*.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["evaluation"]
 addopts = "-ra"
 
 [tool.ruff]
@@ -36,4 +37,10 @@ line-length = 100
 select = ["B", "E", "F", "I", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cod_exception_lab", "factories"]
+known-first-party = ["cod_exception_lab", "dataset", "factories"]
+
+[tool.mypy]
+files = ["src", "evaluation"]
+mypy_path = ["src", "evaluation"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
