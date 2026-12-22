@@ -6,6 +6,8 @@ Finds the cash-on-delivery (COD) orders that a person should look at before they
 and an optional language model. Then it measures if the model is worth it. Python, FastAPI and
 PostgreSQL.
 
+**[Read the 168 orders and what each system decided](https://samuelmolina.pages.dev/projects/cod-exception-lab/)**
+
 [![The dashboard, with one bar for each order and variant](docs/dashboard/overview.png)](docs/evaluation.md)
 
 In COD, the customer pays when the package arrives. An order with no stock, a charge that differs
