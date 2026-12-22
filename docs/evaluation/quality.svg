@@ -32,43 +32,43 @@ svg { --surface: #ffffff; --ink: #16201f; --soft: #5b6867; --grid: #dfe5e4; --ri
 <text x="20" y="95.5" class="" text-anchor="start">Rules</text>
 <path class="line" d="M232.3 91H317.8"/>
 <circle class="step-2" cx="272.6" cy="91" r="5"/>
-<text x="272.553" y="82" class="small" text-anchor="middle">26%</text>
+<text x="272.553" y="82" class="small" text-anchor="middle">25.5%</text>
 <path class="line" d="M510.0 91H510.0"/>
 <circle class="step-2" cx="510.0" cy="91" r="5"/>
-<text x="510" y="82" class="small" text-anchor="middle">0%</text>
+<text x="510" y="82" class="small" text-anchor="middle">0.0%</text>
 <text x="20" y="129.5" class="" text-anchor="start">Improved rules</text>
 <path class="line" d="M298.9 125H377.3"/>
 <circle class="step-2" cx="337.7" cy="125" r="5"/>
-<text x="337.713" y="116" class="small" text-anchor="middle">52%</text>
+<text x="337.713" y="116" class="small" text-anchor="middle">52.1%</text>
 <path class="line" d="M537.2 125H613.7"/>
 <circle class="step-2" cx="572.9" cy="125" r="5"/>
-<text x="572.905" y="116" class="small" text-anchor="middle">26%</text>
+<text x="572.905" y="116" class="small" text-anchor="middle">25.7%</text>
 <text x="20" y="163.5" class="" text-anchor="start">Rules + Qwen3.5-4B</text>
 <path class="line" d="M421.8 159H449.0"/>
 <circle class="step-2" cx="436.8" cy="159" r="5"/>
-<text x="436.755" y="150" class="small" text-anchor="middle">93%</text>
+<text x="436.755" y="150" class="small" text-anchor="middle">92.6%</text>
 <path class="line" d="M546.4 159H624.6"/>
 <circle class="step-2" cx="582.8" cy="159" r="5"/>
-<text x="582.838" y="150" class="small" text-anchor="middle">30%</text>
+<text x="582.838" y="150" class="small" text-anchor="middle">29.7%</text>
 <text x="20" y="197.5" class="" text-anchor="start">Rules + Swift-Qwen4-35B</text>
 <path class="line" d="M440.5 193H454.0"/>
 <circle class="step-2" cx="448.0" cy="193" r="5"/>
-<text x="448.05" y="184" class="small" text-anchor="middle">97%</text>
+<text x="448.05" y="184" class="small" text-anchor="middle">97.2%</text>
 <path class="line" d="M537.2 193H613.7"/>
 <circle class="step-2" cx="572.9" cy="193" r="5"/>
-<text x="572.905" y="184" class="small" text-anchor="middle">26%</text>
+<text x="572.905" y="184" class="small" text-anchor="middle">25.7%</text>
 <text x="20" y="231.5" class="" text-anchor="start">Qwen3.5-4B only</text>
 <path class="line" d="M367.6 227H426.5"/>
 <circle class="step-2" cx="399.4" cy="227" r="5"/>
-<text x="399.397" y="218" class="small" text-anchor="middle">77%</text>
+<text x="399.397" y="218" class="small" text-anchor="middle">77.3%</text>
 <path class="line" d="M516.1 227H540.4"/>
 <circle class="step-2" cx="527.7" cy="227" r="5"/>
-<text x="527.658" y="218" class="small" text-anchor="middle">7%</text>
+<text x="527.658" y="218" class="small" text-anchor="middle">7.2%</text>
 <text x="20" y="265.5" class="" text-anchor="start">Swift-Qwen4-35B only</text>
 <path class="line" d="M423.2 261H448.9"/>
 <circle class="step-2" cx="437.6" cy="261" r="5"/>
-<text x="437.624" y="252" class="small" text-anchor="middle">93%</text>
+<text x="437.624" y="252" class="small" text-anchor="middle">92.9%</text>
 <path class="line" d="M510.0 261H510.0"/>
 <circle class="step-2" cx="510.0" cy="261" r="5"/>
-<text x="510" y="252" class="small" text-anchor="middle">0%</text>
+<text x="510" y="252" class="small" text-anchor="middle">0.0%</text>
 <text x="20" y="320" class="soft" text-anchor="start">Lines: 95 % intervals, choosing whole families at random.</text></svg>

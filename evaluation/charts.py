@@ -129,7 +129,7 @@ def quality_chart(summary: Summary) -> str:
             value, low, high = (panel + (half - 10) * share for share in item[key])
             parts.append(f'<path class="line" d="M{low:.1f} {y:g}H{high:.1f}"/>')
             parts.append(f'<circle class="step-2" cx="{value:.1f}" cy="{y:g}" r="5"/>')
-            parts.append(text(value, y - 9, f"{item[key][0]:.0%}", "small", "middle"))
+            parts.append(text(value, y - 9, f"{item[key][0]:.1%}", "small", "middle"))
     parts.append(
         text(20, bottom + 42, "Lines: 95 % intervals, choosing whole families at random.", "soft")
     )

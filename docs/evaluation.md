@@ -20,8 +20,8 @@ model alone. The author of the orders never saw the rules, and everything was fr
 test.
 
 **The models found most of what the rules missed.** With the larger one, the improved rules went
-from 52% to 97% of the exceptions, without new false alerts. **Even so, the hybrid did not meet
-all the conditions written before the test:** it asked the model about 54% of the orders, and the
+from 52.1% to 97.2% of the exceptions, without new false alerts. **Even so, the hybrid did not meet
+all the conditions written before the test:** it asked the model about 53.6% of the orders, and the
 limit was 50%. By that protocol the recommendation is to keep the original rules. The most useful
 finding was another one: the rules for text were right in all the orders used to write them, and
 wrong in 64 of the 168 new ones. More than half of these orders have a problem on purpose, so
@@ -130,12 +130,12 @@ nothing, and it did not have the projection of costs, the table of attacks or th
 | --- | --- | --- |
 | Model | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), 4 bits (Q4_K_M) | [Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B), made from Qwen4-35B-A3B |
 | Server | llama.cpp `7ccfbb8` | vLLM |
-| Machine | Computers of GitHub Actions, without a GPU | A Dell with the NVIDIA GB10 chip, of my university, shared |
+| Machine | Computers of GitHub Actions, without a GPU | A shared NVIDIA GB10-based inference server with 128 GB of unified memory |
 | Thinking | Off | Off |
 | Temperature | 0 | 0 |
 | Answer | JSON with a schema, 300 tokens at most | The same |
 
-I have permission to use the Dell machine. What the larger model is comes from what its server
+I have permission to use the shared server. What the larger model is comes from what that server
 says, and its files could not be checked.
 
 Each model was used in two ways:
@@ -151,8 +151,12 @@ rules and the model, without the rules for text.
 ## Evaluation metrics
 
 A positive is an order that a person should look at. Recall is the share of exceptions that were
-found, and the false positive rate (FPR) is the share of good orders with an alert. With models,
+found, and the false positive rate (FPR) is the share of good orders with an alert. Accuracy is the
+share of all the orders with the right decision, so it is not the same as recall. With models,
 tables show the average of the three repeats, and the extremes if they differ.
+
+Measured percentages have one decimal and are rounded only at the end. Limits, intervals of 95 % and
+assumptions are whole numbers, as they were written.
 
 ## Results
 
@@ -257,12 +261,12 @@ left out. It did not do it at saving, because half of its questions were not nee
 <!-- table: countries -->
 | Variant, recall / false positive rate | CO | MX | PE |
 | --- | --- | --- | --- |
-| Rules | 23% / 0% | 27% / 0% | 27% / 0% |
-| Improved rules | 52% / 27% | 50% / 20% | 55% / 30% |
-| Rules + Qwen3.5-4B | 100% / 31% | 87% (83% to 90%) / 24% | 91% / 35% |
-| Rules + Swift-Qwen4-35B | 100% / 27% | 93% (90% to 97%) / 20% | 98% (97% to 100%) / 30% |
-| Qwen3.5-4B only | 87% / 5% (4% to 8%) | 72% (67% to 77%) / 12% | 73% (70% to 76%) / 4% |
-| Swift-Qwen4-35B only | 100% / 0% | 87% (83% to 93%) / 0% | 92% (91% to 94%) / 0% |
+| Rules | 22.6% / 0.0% | 26.7% / 0.0% | 27.3% / 0.0% |
+| Improved rules | 51.6% / 26.9% | 50.0% / 20.0% | 54.5% / 30.4% |
+| Rules + Qwen3.5-4B | 100.0% / 30.8% | 86.7% (83.3% to 90.0%) / 24.0% | 90.9% / 34.8% |
+| Rules + Swift-Qwen4-35B | 100.0% / 26.9% | 93.3% (90.0% to 96.7%) / 20.0% | 98.0% (97.0% to 100.0%) / 30.4% |
+| Qwen3.5-4B only | 87.1% / 5.1% (3.8% to 7.7%) | 72.2% (66.7% to 76.7%) / 12.0% | 72.7% (69.7% to 75.8%) / 4.3% |
+| Swift-Qwen4-35B only | 100.0% / 0.0% | 86.7% (83.3% to 93.3%) / 0.0% | 91.9% (90.9% to 93.9%) / 0.0% |
 <!-- end -->
 
 The differences between countries are small for so few orders.
@@ -301,7 +305,7 @@ whole families at random, 5,000 times.
 | Swift-Qwen4-35B only | 92.9% (87.0% to 97.5%) | 0.0% (0.0% to 0.0%) |
 <!-- end -->
 
-- An interval of "0% to 0%" does not mean that there will never be a false alert. It means that
+- An interval of "0.0% to 0.0%" does not mean that there will never be a false alert. It means that
   there was none in 74 good orders.
 - The p values are of an exact McNemar test for each repeat. They treat the orders as independent,
   so they look more certain than they are. The intervals are the better guide.
@@ -332,7 +336,8 @@ child's room" is three, and the order has two. No variant found it. Another cust
 and the order had two boxes of 4.
 
 **The reasons are useful too.** When the larger model rightly gave an alert, its reasons were
-exactly the expected ones in 92% of the cases. With the small one, in 81%.
+exactly the expected ones in 92.4% of the cases (242 of 262). With the small one, in 80.7% (176 of
+218).
 
 ## Cost analysis
 
@@ -340,8 +345,8 @@ Three things that are not the same:
 
 | | Qwen3.5-4B | Swift-Qwen4-35B |
 | --- | --- | --- |
-| **Money really paid** | $0. GitHub gives its computers for free to public projects | $0. The university lends the machine |
-| **Computing used** | 154 minutes of GitHub computers, 139 of them answering | About 11 minutes of the Dell machine |
+| **Money really paid** | $0. GitHub gives its computers for free to public projects | $0. The server is lent |
+| **Computing used** | 154 minutes of GitHub computers, 139 of them answering | About 11 minutes of the shared server |
 | **What a provider would charge** | See below | See below |
 
 The electricity and the price of the machines are not counted.
@@ -504,7 +509,7 @@ let anyone change. [What is protected, and what is missing](security.md).
   is not the same as independent people.
 - **The rules could be better.** They had 116 orders to learn from. Somebody with years of real
   messages would write better ones, or train a classifier, which was not tested.
-- **The mix is artificial.** 56% of these orders have a problem. The accuracy and the precision
+- **The mix is artificial.** 56.0% of these orders have a problem. The accuracy and the precision
   would be other ones in a real store.
 - **168 orders in 42 families are few.** The intervals are wide.
 - **Only Spanish, three countries, two models from one family, one prompt.** Thinking was off.
@@ -515,8 +520,8 @@ let anyone change. [What is protected, and what is missing](security.md).
 
 **Does a model improve the detection enough to justify its cost, its latency and its complexity?**
 
-1. **It improves the detection, clearly, in these orders.** Even the small model alone found 85% of
-   the exceptions that only the messages show. The improved rules found 36%.
+1. **It improves the detection, clearly, in these orders.** Even the small model alone found 85.2%
+   of the exceptions that only the messages show. The improved rules found 35.7%.
 2. **By the conditions fixed before the test, it is not enough** to recommend the hybrid. It asks
    the model about too many orders.
 3. **The price of the tokens is not the problem.** The false alerts, the missed exceptions and
@@ -550,6 +555,18 @@ python evaluation/report.py --answers my-answers.jsonl --print
 of this repository. It has the version of llama.cpp and the hash of the file. My server with the
 larger model is private. Do not expect exactly the same answers: the kind of processor changes some
 of them, also at temperature 0.
+
+## Changes to this report
+
+**22 December 2026, after it was published.** Only how it is shown. The orders, the answers, the
+decisions, the conditions and the conclusions are the same.
+
+- The table of countries, a chart and the text had whole percentages, and the other tables had one
+  decimal. Now all the measured ones have it.
+- The report now says that accuracy and recall are different things.
+- The server of the larger model is described by its hardware, and not by who owns it. The same
+  description replaced the old one in the first line of the files with the answers, and in the
+  protocol.
 
 ## Future work
 

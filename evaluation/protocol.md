@@ -68,7 +68,7 @@ open order with messages, without the rules for text.
 
 | | Qwen3.5-4B | Swift-Qwen4-35B |
 | --- | --- | --- |
-| Where | llama.cpp, on computers of GitHub without a GPU | vLLM, on a machine of a university |
+| Where | llama.cpp, on computers of GitHub without a GPU | vLLM, on a shared NVIDIA GB10-based inference server |
 | Thinking | Off | Off |
 | Temperature | 0 | 0 |
 | Longest answer | 300 tokens | 300 tokens |

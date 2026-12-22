@@ -94,7 +94,7 @@ function overview() {
             {},
             `By the conditions written before the test, ${DECISIONS[summary.decision]}. The ` +
               `hybrid met ${met} of ${Object.keys(CRITERIA).length}: it asked the model about ` +
-              `${percent(hybrid.use.asked_share, 0)} of the orders, and the limit was 50%.`,
+              `${percent(hybrid.use.asked_share)} of the orders, and the limit was 50%.`,
           ),
         ),
         h(
@@ -368,7 +368,7 @@ function results() {
     false_positive_rate: "False positive rate",
     false_negative_rate: "False negative rate",
   };
-  const interval = ([, low, high]) => `${percent(low, 0)} to ${percent(high, 0)}`;
+  const interval = ([, low, high]) => `${percent(low)} to ${percent(high)}`;
   const counts = (key, title) =>
     table(
       [title, right("Orders"), ...mainVariants.map(({ name }) => right(name))],
@@ -414,7 +414,7 @@ function results() {
           right(interval(variant.false_positive_interval)),
           right(
             variant.extra_recall_interval
-              ? `${(variant.extra_recall_interval[1] * 100).toFixed(0)} to ${(variant.extra_recall_interval[2] * 100).toFixed(0)} points`
+              ? `${(variant.extra_recall_interval[1] * 100).toFixed(1)} to ${(variant.extra_recall_interval[2] * 100).toFixed(1)} points`
               : "",
           ),
         ]),
@@ -899,7 +899,7 @@ function reliability() {
         ["Variant", ...["Orders asked", "Time-outs", "Server errors", "Bad answers", "Asked twice", "Failed twice"].map(right)],
         withModel.map(({ name, use }) => [
           name,
-          right(`${use.asked} (${percent(use.asked_share, 0)})`),
+          right(`${use.asked} (${percent(use.asked_share)})`),
           ...["timeouts", "server_errors", "bad_answers", "retries", "failed"].map((key) => right(use[key])),
         ]),
         { label: "Failures" },
