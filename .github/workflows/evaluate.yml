@@ -52,7 +52,7 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        repeat: [1, 2, 3]
+        prompt: [2-policy-clearer, 3-policy-and-examples]
         part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
@@ -74,7 +74,7 @@ jobs:
       - run: |
           python evaluation/run.py --url http://127.0.0.1:8080/v1 --model qwen3.5-4b \
             --server "llama.cpp ${LLAMA_CPP:0:7} on a GitHub runner, $MODEL, MTP draft" \
-            --data evaluation --repeats ${{ matrix.repeat }} --part ${{ matrix.part }}/4 --out answers.jsonl
+            --data development --prompt evaluation/pilot/prompts/${{ matrix.prompt }}.txt --part ${{ matrix.part }}/4 --out answers.jsonl
         env:
           PYTHONPATH: src
       - if: always()
@@ -85,5 +85,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: answers-${{ matrix.repeat }}-${{ matrix.part }}
+          name: answers-${{ matrix.prompt }}-${{ matrix.part }}
           path: answers.jsonl
