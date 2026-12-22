@@ -1,4 +1,4 @@
-# For trying the project on one computer. The API has no login, so it only
+# For trying the project on one computer. The keys and the password are public, so it only
 # listens on localhost.
 services:
   database:
@@ -15,12 +15,25 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql://postgres:local-only@database:5432/cod_lab
+      # The keys are demo-store-key, demo-reviewer-key and demo-auditor-key.
+      API_KEYS: >-
+        demo-store:store:182e525d53fba47728b09bdeb4bded71cbcf1272506b1923670e07d6c50dda74,
+        demo-reviewer:reviewer:32dc90f8d497d0e9c2feb824612a5bd35883a01ba25a4555e173b3a31909a2f2,
+        demo-auditor:auditor:f319d1152d167bf6e2cd2a5b55d1f46fdac942b139f44054f902f8423226bd78
+      # Without these, the rules do all the work. docs/assistant.md says how to set them.
+      MODEL_URL: ${MODEL_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-}
+      MODEL_KEY: ${MODEL_KEY:-}
+      MODEL_OPTIONS: ${MODEL_OPTIONS:-}
+    extra_hosts:
+      # To use a model that runs on this computer, such as Ollama.
+      - host.docker.internal:host-gateway
     ports:
       - 127.0.0.1:8000:8000
     depends_on:
       database:
         condition: service_healthy
     healthcheck:
-      test: python -c "import urllib.request as r; r.urlopen('http://localhost:8000/openapi.json')"
+      test: python -c "import urllib.request as r; r.urlopen('http://localhost:8000/health')"
       interval: 2s
       retries: 30

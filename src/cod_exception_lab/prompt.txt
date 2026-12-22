@@ -16,7 +16,7 @@ An order needs a review when what is registered is not what was agreed, when it 
 - date_change: the customer cannot or does not want to receive it on the registered date.
 - price_dispute: the customer or the store says a price, a discount or a fee that does not match the agreed price.
 - supply_problem: there are not enough units, or the supplier says that the ordered variant is not available, will be late, or is not what the order says.
-- unclear: something is still open, and its answer decides if the order can ship.
+- unclear: something is still open, and its answer decides if the order can ship: a condition that nobody has confirmed, a customer who has not decided yet, or one who does not recognize the order. It does not matter that the status says confirmed.
 
 The last word counts. What matters is how things stand after the last message.
 

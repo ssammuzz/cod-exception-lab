@@ -22,6 +22,7 @@ class Label:
     group: str
     family: str
     country: str
+    author: str  # "rules" if the same author wrote the rules, "blind" if not.
 
 
 def load_orders(name: str) -> dict[str, OrderSnapshot]:

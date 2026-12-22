@@ -190,7 +190,7 @@ def _model() -> ChatServer | None:
         os.environ.get("MODEL_NAME", ""),
         os.environ.get("MODEL_KEY", ""),
         timeout=float(os.environ.get("MODEL_TIMEOUT", "60")),
-        options=json.loads(os.environ.get("MODEL_OPTIONS", "{}")),
+        options=json.loads(os.environ.get("MODEL_OPTIONS") or "{}"),
     )
 
 

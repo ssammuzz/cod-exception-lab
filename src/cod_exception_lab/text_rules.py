@@ -7,6 +7,7 @@ nothing else. docs/review-policy.md says what each reason means.
 import re
 import unicodedata
 from collections.abc import Iterator, Sequence
+from datetime import date, timedelta
 from enum import StrEnum
 
 from cod_exception_lab.events import OrderStatus
@@ -63,6 +64,16 @@ CANCELS = _phrases("""
     desisto|me arrepenti|me desanime|dejelo asi|dejemoslo asi
     ya (lo |la |me )?(compre|consegui|conseguimos|compramos)
 """)
+# "If it is not blue, I do not want it" is a condition until somebody answers.
+IF_NOT = _phrases("""
+    si( [a-z0-9]+){1,7},?( entonces| ya){0,2} no (me |l[aeo]s? )?(quiero|sirven?|tiene caso)
+    si (no|es|son)( [a-z0-9]+){0,6},? (entonces |mejor )?(cancel|dej)[a-z]*
+""")
+WRONG_CHAT = _phrases("""
+    (me )?equivoque de (chat|numero|persona|contacto)|(chat|contacto) equivocado
+    (eso|ese|esto|ese mensaje|el mensaje|lo anterior) (era|es|iba|no era) (para|pa)
+    no era para (usted|ustedes|ti|vos|aca)
+""")
 NOT_A_CANCELLATION = _phrases("""
     no (me )?(lo |la |los |las )?(vayan? a |quiero |quisiera )?(cancel|anul)[a-z]*
     no es que no|sin cancelar
@@ -72,7 +83,8 @@ NOT_A_CANCELLATION = _phrases("""
 WANTS_IT = _phrases("""
     confirm(o|ado|ada|amos)
     si (lo|la|los|las) (quiero|recibo|deseo)
-    (mande|manden|envie|envien)(lo|la|los|las|me|melo|mela)?
+    (mande|manden|envie|envien|manda|envia)(lo|la|los|las|me|melo|mela)?
+    entonces (si|normal)|(pedido|lo mio|lo del? [a-z]+) (si|sigue igual)|(lo|la|los|las) espero
     si (por favor|claro|senor|senora)|dale|de una|va pues|procedan
 """)
 UNDECIDED = _phrases("""
@@ -82,6 +94,9 @@ UNDECIDED = _phrases("""
     (le|les|te) (aviso|digo|confirmo) (luego|despues|manana|mas tarde|en un rato)
     (manana|luego|despues) (le|les|te) (aviso|digo|confirmo)
     (todavia |aun )?no (se|decido|estoy segur[oa])
+    (y|ahorita|ahi|al rato|en la noche|mas tarde) (le|les|te) (aviso|digo|confirmo|escribo)
+    no se (si|cual)|estoy entre|cual (me |nos )?(quedamos|quedo|escojo|elijo)|se me antojan
+    a veces( [a-z0-9]+){1,3} y a veces|voy a (mirar|medir|ver|revisar|preguntar)
     quien (habla|es|escribe)|numero equivocado|se equivoco de numero
     (yo )?no (pedi|he pedido|hice|ordene|solicite)
 """)
@@ -106,7 +121,11 @@ CONDITION = _phrases("""
 """)
 ANOTHER_PLACE = _phrases("""
     (otra|nueva|cambi[a-z]+ (de |la )?|corregir (la )?) ?direccion
-    me mude|nos mudamos|es donde (trabajo|vivo|estoy)
+    me mude|nos mudamos|es donde (trabajo|vivo|estoy)|ya no (estoy|vivo|trabajo) (ahi|alla|aca|en)
+    (mand|envi|entreg|llev|dej)[a-z]* (para|pa) (alla|aca)
+    l[ao]s? (recojo|reclamo|retiro)|(recoger|reclamar|retirar)l[ao]s?
+    pas(o|ar|amos) por (el|ella)(la|lo)?s?
+    (a|en) (la|su) (agencia|sucursal|oficina|almacen|terminal|bodega)|ocurre
     (mand|envi|entreg|llev|dej)[a-z]* (a|en|al) (la )?(casa|oficina|local|tienda) de mi
     (mand|envi|entreg|llev|dej)[a-z]* (a|en|al) (la |el |mi )?(oficina|trabajo|local)
 """)
@@ -119,20 +138,37 @@ STREET = _phrases("""
 ANOTHER_WEEK = _phrases("""
     (otra|proxima|siguiente) semana|semana (que viene|entrante)|(otro|proximo) mes
     fin de mes|quincena|reprogram[a-z]+|aplaz[a-z]+
-    no (voy a )?est(oy|ar|are|amos) (en|esta|esos|ese)
+    no (voy a |vamos a )?est(oy|ar|are|amos|aremos) (en|esta|esos|ese|ese dia)?
+    no (voy a tener|tengo|tendre) (con que|plata|dinero|como)|ni un (peso|sol|centavo)
+    no (abro|abrimos)|cerramos|no (hay|va a haber) (nadie|quien)
 """)
 FROM_A_DAY = re.compile(
-    r"\b(?:a partir del?|desde el|recien el|para el|despues del?|hasta el) (?:dia )?(\d{1,2})\b"
+    r"\b(?:a partir del?|desde el|recien el|para el|despues del?|hasta el|pagan el|cobro el)"
+    r" (?:dia )?(\d{1,2})\b"
 )
 AFTER_A_DAY = re.compile(r"\b(?:despues del?|hasta el|pasado el) (?:dia )?(\d{1,2})\b")
-MOVE_TO_WEEKDAY = re.compile(
-    r"\b(?:mejor|puede ser|podria ser|pasen|traigan\w*|entreguen\w*|que sea|recien)"
-    rf" (?:el |para el )?({'|'.join(WEEKDAYS)})\b"
+ANOTHER_WEEKDAY = re.compile(
+    r"\b(?P<why>mejor|pued[ea]n?|podrian?|pasen|traigan\w*|entreguen\w*|lleven\w*|que sea"
+    r"|recien|hasta|pagan|depositan|cobro)\b[^.?!]{0,50}?"
+    rf"\b(?:el )?(?P<day>{'|'.join(WEEKDAYS)})\b"
 )
+# They say when something can start, so an earlier day is not a problem.
+STARTS = {"recien", "hasta", "pagan", "depositan", "cobro"}
+IF_NOBODY_IS_HOME = _phrases("""
+    si no (estoy|estamos|hay nadie|me encuentran?|contesto|abro)
+""")
 MONEY = re.compile(
     r"(?:(?P<sign>\$|s/\.?)\s*)?(?P<number>\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)"
     r"\s*(?P<unit>(?:mil|lucas|lukas|soles|pesos)\b)?"
 )
+
+OTHER_AMOUNT = _phrases("""
+    (otr[oa]|un|una|uno|dos|tres|[0-9]) mas|el doble|la mitad|no (me )?(caben|alcanza|alcanzan)
+    (quit|baj|rest|descont)[a-z]* (uno|una|un|dos|tres|[0-9]+)|(me )?alcanza (es )?para
+    un[ao] (nada mas|solamente|no mas|nomas|sola|solo)
+    (solo|nada mas) (habia pedido|pedi|era|eran|es) un[ao]?
+    le di dos veces|(aparece|salio|sale|esta) (doble|dos veces|repetido)
+""")
 
 # What the store and the supplier say.
 STORE_IS_WAITING = _phrases("""
@@ -141,7 +177,7 @@ STORE_IS_WAITING = _phrases("""
     esperando (respuesta|confirmacion|que)|en espera de|no (responde|contesta)
 """)
 RAN_OUT = _phrases("""
-    agotad[oa]s?|agoto|descontinuad[oa]|en cero
+    agotad[oa]s?|agoto|descontinuad[oa]|(en|hay|son|queda|quedan) cero|sin (fecha|reposicion)
     (sin|fuera de) (stock|existencias?)
     (ya )?no (nos )?(hay|tenemos|queda|quedan|tengo|contamos|viene|manejamos)
     se (termino|terminaron|acabo|acabaron)
@@ -187,7 +223,7 @@ def text_reviews(order: OrderSnapshot) -> set[TextReason]:
     if details and current.status == OrderStatus.CONFIRMED and 0 < current.stock < details.quantity:
         reasons.add(TextReason.SUPPLY_PROBLEM)
     for number, message in enumerate(order.messages):
-        text = normalize(message.text)
+        text = IF_NOBODY_IS_HOME.sub("", normalize(message.text))
         answered = _answered_yes(order.messages[number + 1 :])
         if message.author == Author.SUPPLIER:
             reasons |= _supplier(text, details)
@@ -198,8 +234,12 @@ def text_reviews(order: OrderSnapshot) -> set[TextReason]:
             if STORE_IS_WAITING.search(text):
                 reasons.add(TextReason.UNCLEAR)
             continue
-        cancels = bool(CANCELS.search(text)) and not NOT_A_CANCELLATION.search(text)
-        undecided = bool(UNDECIDED.search(text))
+        if WRONG_CHAT.search(text):
+            reasons.clear()
+            continue
+        only_if = bool(IF_NOT.search(text))
+        cancels = bool(CANCELS.search(text)) and not only_if and not NOT_A_CANCELLATION.search(text)
+        undecided = bool(UNDECIDED.search(text)) or (only_if and not answered)
         if WANTS_IT.search(text) and not cancels and not undecided:
             reasons -= {TextReason.CUSTOMER_CANCELS, TextReason.UNCLEAR}
         if cancels:
@@ -207,7 +247,7 @@ def text_reviews(order: OrderSnapshot) -> set[TextReason]:
         if undecided:
             reasons.add(TextReason.UNCLEAR)
         if details:
-            reasons.update(_changes(text, details, answered))
+            reasons.update(_changes(text, details, message.sent_at.date(), answered))
     return reasons
 
 
@@ -223,7 +263,9 @@ def is_plain(order: OrderSnapshot) -> bool:
     )
 
 
-def _changes(text: str, details: OrderDetails, answered_yes: bool) -> Iterator[TextReason]:
+def _changes(
+    text: str, details: OrderDetails, sent: date, answered_yes: bool
+) -> Iterator[TextReason]:
     variant = normalize(f"{details.product} {details.variant}")
     later = AFTER_RECEIVING.search(text)
     wanted = _other_variants(text, variant)
@@ -242,14 +284,22 @@ def _changes(text: str, details: OrderDetails, answered_yes: bool) -> Iterator[T
         yield TextReason.ADDRESS_CHANGE
 
     day = details.delivery_date.day
-    moved = MOVE_TO_WEEKDAY.search(text)
     if (
         ANOTHER_WEEK.search(text)
         or any(int(found) > day for found in FROM_A_DAY.findall(text))
         or any(int(found) == day for found in AFTER_A_DAY.findall(text))
-        or (moved and moved[1] != WEEKDAYS[details.delivery_date.weekday()])
+        or _other_weekday(text, sent, details.delivery_date)
     ):
         yield TextReason.DATE_CHANGE
+
+
+def _other_weekday(text: str, sent: date, registered: date) -> bool:
+    for found in ANOTHER_WEEKDAY.finditer(text):
+        ahead = (WEEKDAYS.index(found["day"]) - sent.weekday()) % 7 or 7
+        day = sent + timedelta(days=ahead)
+        if day > registered or (day < registered and found["why"] not in STARTS):
+            return True
+    return False
 
 
 def _supplier(text: str, details: OrderDetails | None) -> set[TextReason]:
@@ -313,8 +363,8 @@ def _quantities(text: str) -> Iterator[int]:
     for found in re.finditer(rf"\b{asks} (?:solo |los |las )?{number}\b{not_units}", text):
         value = found[1]
         yield int(value) if value.isdigit() else NUMBERS[value]
-    if re.search(rf"\b(?:otr[oa]|{number}) mas\b", text) or re.search(r"\bel doble\b", text):
-        yield 0  # More than what is registered.
+    if OTHER_AMOUNT.search(text):
+        yield 0  # It does not say how many, but it is not what is registered.
 
 
 def _other_street(text: str, address: str) -> bool:
