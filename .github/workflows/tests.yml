@@ -37,6 +37,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check
       - run: ruff format --check
+      - run: mypy
       # Fail if the PostgreSQL tests were skipped.
       - run: pytest | tee result.txt && ! grep -q skipped result.txt
         shell: bash
@@ -47,16 +48,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker compose up --build --wait
-      - name: Send the example twice and read the order
+      - name: Send the example twice and ask for a review
         run: |
           send() {
-            curl --silent --show-error --write-out ' %{http_code}\n' http://localhost:8000/events \
-              --header 'Content-Type: application/json' --data @examples/event.json
+            curl --silent --show-error --write-out ' %{http_code}\n' "http://localhost:8000/$1" "${@:2}" \
+              --header 'Content-Type: application/json' --header 'Authorization: Bearer demo-store-key'
           }
-          send | tee first.txt
-          send | tee second.txt
+          send events --data @examples/event.json | tee first.txt
+          send events --data @examples/event.json | tee second.txt
           grep '"out_of_stock".* 201$' first.txt
           grep '"out_of_stock".* 200$' second.txt
-          curl --fail http://localhost:8000/orders/order-001
+          send orders/order-001/details --request PUT --data @examples/details.json | grep 204
+          send messages --data @examples/message.json | grep 204
+          curl --fail --request POST http://localhost:8000/orders/order-001/reviews \
+            --header 'Authorization: Bearer demo-reviewer-key' | tee review.txt
+          grep quantity_change review.txt
       - if: failure()
         run: docker compose logs

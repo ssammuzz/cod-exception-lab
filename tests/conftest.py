@@ -5,6 +5,8 @@ import pytest
 
 from cod_exception_lab.storage import create_tables
 
+TABLES = "events, orders, details, messages, reviews, decisions, audit_log"
+
 
 @pytest.fixture(scope="session")
 def database_url() -> str:
@@ -26,7 +28,7 @@ def connect(database_url):
         opened.append(psycopg.connect(database_url, autocommit=True))
         return opened[-1]
 
-    open_connection().execute("TRUNCATE events, orders")
+    open_connection().execute(f"TRUNCATE {TABLES}")
     yield open_connection
     for conn in opened:
         conn.close()
