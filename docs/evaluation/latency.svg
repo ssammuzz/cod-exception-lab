@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-label="Histograms of the seconds of each model."><style>
+text { font: 13px system-ui, sans-serif; fill: var(--ink); }
+.title { font-size: 16px; font-weight: 600; } .name { font-weight: 600; }
+.soft { fill: var(--soft); } .small { font-size: 11.5px; }
+.surface { fill: var(--surface); } .grid { stroke: var(--grid); }
+.right { fill: var(--right); } .missed { fill: var(--missed); } .false { fill: var(--false); }
+.line { stroke: var(--step-2); stroke-width: 2; }
+.step-0 { fill: var(--step-0); } .step-1 { fill: var(--step-1); } .step-2 { fill: var(--step-2); }
+.on-dark { fill: var(--on-dark); }
+svg { --surface: #ffffff; --ink: #16201f; --soft: #5b6867; --grid: #dfe5e4; --right: #b7c3c1;
+  --missed: #d4480b; --false: #2563c9; --step-0: #e4eae9; --step-1: #9db9b4; --step-2: #1c4f48;
+  --on-dark: #ffffff; }
+@media (prefers-color-scheme: dark) { svg { --surface: #14191b; --ink: #e8eeed; --soft: #9aa8a7;
+  --grid: #2b3436; --right: #46555a; --missed: #f0703a; --false: #5b93f0; --step-0: #263033;
+  --step-1: #3f6a64; --step-2: #a5d6ce; --on-dark: #14191b; } }
+</style><rect class="surface" width="800" height="380"/>
+<text x="20" y="30" class="title" text-anchor="start">Seconds for each question to a model</text>
+<text x="20" y="66" class="name" text-anchor="start">Qwen3.5-4B</text>
+<text x="20" y="84" class="soft" text-anchor="start">llama.cpp on a computer of GitHub, without a GPU</text>
+<text x="780" y="66" class="" text-anchor="end">median 15.2 s, p95 27.1 s, longest 68.7 s</text>
+<rect x="74.3" y="148.596" width="25.1" height="13.4043" class="right"/>
+<rect x="101.4" y="92" width="25.1" height="70" class="right"/>
+<rect x="128.6" y="115.83" width="25.1" height="46.1702" class="right"/>
+<rect x="155.7" y="106.149" width="25.1" height="55.8511" class="right"/>
+<rect x="182.9" y="135.936" width="25.1" height="26.0638" class="right"/>
+<rect x="210.0" y="115.83" width="25.1" height="46.1702" class="right"/>
+<rect x="237.1" y="107.638" width="25.1" height="54.3617" class="right"/>
+<rect x="264.3" y="129.979" width="25.1" height="32.0213" class="right"/>
+<rect x="291.4" y="149.34" width="25.1" height="12.6596" class="right"/>
+<rect x="318.6" y="153.809" width="25.1" height="8.19149" class="right"/>
+<rect x="345.7" y="159.766" width="25.1" height="2.23404" class="right"/>
+<rect x="372.9" y="159.766" width="25.1" height="2.23404" class="right"/>
+<rect x="400.0" y="160.5" width="25.1" height="1.5" class="right"/>
+<rect x="454.3" y="160.5" width="25.1" height="1.5" class="right"/>
+<rect x="590.0" y="160.5" width="25.1" height="1.5" class="right"/>
+<rect x="617.1" y="160.5" width="25.1" height="1.5" class="right"/>
+<rect x="752.9" y="160.5" width="25.1" height="1.5" class="right"/>
+<path class="grid" d="M20 162H780"/>
+<text x="20" y="178" class="soft small" text-anchor="start">0 s</text>
+<text x="155.714" y="178" class="soft small" text-anchor="middle">12.5 s</text>
+<text x="291.429" y="178" class="soft small" text-anchor="middle">25 s</text>
+<text x="427.143" y="178" class="soft small" text-anchor="middle">37.5 s</text>
+<text x="562.857" y="178" class="soft small" text-anchor="middle">50 s</text>
+<text x="698.571" y="178" class="soft small" text-anchor="middle">62.5 s</text>
+<text x="20" y="216" class="name" text-anchor="start">Swift-Qwen4-35B</text>
+<text x="20" y="234" class="soft" text-anchor="start">vLLM on a shared machine with a GPU</text>
+<text x="780" y="216" class="" text-anchor="end">median 1.2 s, p95 1.7 s, longest 8.5 s</text>
+<rect x="62.2" y="304.613" width="40.2" height="7.38693" class="right"/>
+<rect x="104.4" y="242" width="40.2" height="70" class="right"/>
+<rect x="146.7" y="301.447" width="40.2" height="10.5528" class="right"/>
+<rect x="188.9" y="310.5" width="40.2" height="1.5" class="right"/>
+<rect x="737.8" y="310.5" width="40.2" height="1.5" class="right"/>
+<path class="grid" d="M20 312H780"/>
+<text x="20" y="328" class="soft small" text-anchor="start">0 s</text>
+<text x="146.667" y="328" class="soft small" text-anchor="middle">1.5 s</text>
+<text x="273.333" y="328" class="soft small" text-anchor="middle">3 s</text>
+<text x="400" y="328" class="soft small" text-anchor="middle">4.5 s</text>
+<text x="526.667" y="328" class="soft small" text-anchor="middle">6 s</text>
+<text x="653.333" y="328" class="soft small" text-anchor="middle">7.5 s</text>
+<text x="20" y="364" class="soft" text-anchor="start">The machines are different, so this does not say which model is faster.</text></svg>

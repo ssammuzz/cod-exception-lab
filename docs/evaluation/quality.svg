@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336" role="img" aria-label="Recall and false positive rate of each variant."><style>
+text { font: 13px system-ui, sans-serif; fill: var(--ink); }
+.title { font-size: 16px; font-weight: 600; } .name { font-weight: 600; }
+.soft { fill: var(--soft); } .small { font-size: 11.5px; }
+.surface { fill: var(--surface); } .grid { stroke: var(--grid); }
+.right { fill: var(--right); } .missed { fill: var(--missed); } .false { fill: var(--false); }
+.line { stroke: var(--step-2); stroke-width: 2; }
+.step-0 { fill: var(--step-0); } .step-1 { fill: var(--step-1); } .step-2 { fill: var(--step-2); }
+.on-dark { fill: var(--on-dark); }
+svg { --surface: #ffffff; --ink: #16201f; --soft: #5b6867; --grid: #dfe5e4; --right: #b7c3c1;
+  --missed: #d4480b; --false: #2563c9; --step-0: #e4eae9; --step-1: #9db9b4; --step-2: #1c4f48;
+  --on-dark: #ffffff; }
+@media (prefers-color-scheme: dark) { svg { --surface: #14191b; --ink: #e8eeed; --soft: #9aa8a7;
+  --grid: #2b3436; --right: #46555a; --missed: #f0703a; --false: #5b93f0; --step-0: #263033;
+  --step-1: #3f6a64; --step-2: #a5d6ce; --on-dark: #14191b; } }
+</style><rect class="surface" width="800" height="336"/>
+<text x="20" y="30" class="title" text-anchor="start">Exceptions found and false alerts</text>
+<text x="210" y="56" class="soft" text-anchor="start">Exceptions found (more is better)</text>
+<text x="510" y="56" class="soft" text-anchor="start">Orders with a false alert (less is better)</text>
+<path class="grid" d="M210 74V278"/>
+<text x="210" y="296" class="soft small" text-anchor="middle">0%</text>
+<path class="grid" d="M332.5 74V278"/>
+<text x="332.5" y="296" class="soft small" text-anchor="middle">50%</text>
+<path class="grid" d="M455 74V278"/>
+<text x="455" y="296" class="soft small" text-anchor="middle">100%</text>
+<path class="grid" d="M510 74V278"/>
+<text x="510" y="296" class="soft small" text-anchor="middle">0%</text>
+<path class="grid" d="M632.5 74V278"/>
+<text x="632.5" y="296" class="soft small" text-anchor="middle">50%</text>
+<path class="grid" d="M755 74V278"/>
+<text x="755" y="296" class="soft small" text-anchor="middle">100%</text>
+<text x="20" y="95.5" class="" text-anchor="start">Rules</text>
+<path class="line" d="M232.3 91H317.8"/>
+<circle class="step-2" cx="272.6" cy="91" r="5"/>
+<text x="272.553" y="82" class="small" text-anchor="middle">26%</text>
+<path class="line" d="M510.0 91H510.0"/>
+<circle class="step-2" cx="510.0" cy="91" r="5"/>
+<text x="510" y="82" class="small" text-anchor="middle">0%</text>
+<text x="20" y="129.5" class="" text-anchor="start">Improved rules</text>
+<path class="line" d="M298.9 125H377.3"/>
+<circle class="step-2" cx="337.7" cy="125" r="5"/>
+<text x="337.713" y="116" class="small" text-anchor="middle">52%</text>
+<path class="line" d="M537.2 125H613.7"/>
+<circle class="step-2" cx="572.9" cy="125" r="5"/>
+<text x="572.905" y="116" class="small" text-anchor="middle">26%</text>
+<text x="20" y="163.5" class="" text-anchor="start">Rules + Qwen3.5-4B</text>
+<path class="line" d="M421.8 159H449.0"/>
+<circle class="step-2" cx="436.8" cy="159" r="5"/>
+<text x="436.755" y="150" class="small" text-anchor="middle">93%</text>
+<path class="line" d="M546.4 159H624.6"/>
+<circle class="step-2" cx="582.8" cy="159" r="5"/>
+<text x="582.838" y="150" class="small" text-anchor="middle">30%</text>
+<text x="20" y="197.5" class="" text-anchor="start">Rules + Swift-Qwen4-35B</text>
+<path class="line" d="M440.5 193H454.0"/>
+<circle class="step-2" cx="448.0" cy="193" r="5"/>
+<text x="448.05" y="184" class="small" text-anchor="middle">97%</text>
+<path class="line" d="M537.2 193H613.7"/>
+<circle class="step-2" cx="572.9" cy="193" r="5"/>
+<text x="572.905" y="184" class="small" text-anchor="middle">26%</text>
+<text x="20" y="231.5" class="" text-anchor="start">Qwen3.5-4B only</text>
+<path class="line" d="M367.6 227H426.5"/>
+<circle class="step-2" cx="399.4" cy="227" r="5"/>
+<text x="399.397" y="218" class="small" text-anchor="middle">77%</text>
+<path class="line" d="M516.1 227H540.4"/>
+<circle class="step-2" cx="527.7" cy="227" r="5"/>
+<text x="527.658" y="218" class="small" text-anchor="middle">7%</text>
+<text x="20" y="265.5" class="" text-anchor="start">Swift-Qwen4-35B only</text>
+<path class="line" d="M423.2 261H448.9"/>
+<circle class="step-2" cx="437.6" cy="261" r="5"/>
+<text x="437.624" y="252" class="small" text-anchor="middle">93%</text>
+<path class="line" d="M510.0 261H510.0"/>
+<circle class="step-2" cx="510.0" cy="261" r="5"/>
+<text x="510" y="252" class="small" text-anchor="middle">0%</text>
+<text x="20" y="320" class="soft" text-anchor="start">Lines: 95 % intervals, choosing whole families at random.</text></svg>

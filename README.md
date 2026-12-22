@@ -2,19 +2,52 @@
 
 [![Tests](https://github.com/ssammuzz/cod-exception-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/ssammuzz/cod-exception-lab/actions/workflows/tests.yml)
 
-A service that receives cash-on-delivery (COD) orders and says which ones a person
-should look at before the package ships. Python, FastAPI and PostgreSQL.
+Finds the cash-on-delivery (COD) orders that a person should look at before they ship, with rules
+and an optional language model. Then it measures if the model is worth it. Python, FastAPI and
+PostgreSQL.
 
-In COD, the customer pays when the package arrives. A confirmed order with no
-stock, a charge that differs from the agreed price, or a customer who wrote "better
-send me two" can cost a failed delivery. I ran COD stores in Colombia, Peru and
-Mexico, and this project comes from the problems I had to solve by hand.
+[![The dashboard, with one bar for each order and variant](docs/dashboard/overview.png)](docs/evaluation.md)
 
-> **Status: v0.2.0.** The rules, the messages, the API and an optional model work. The
-> comparison between rules and AI has [a protocol](evaluation/protocol.md) and no results
-> yet. All the data is synthetic.
+In COD, the customer pays when the package arrives. An order with no stock, a charge that differs
+from the agreed price, or a customer who wrote "better send me two" can cost a failed delivery. I
+ran COD stores in Colombia, Peru and Mexico, and this project comes from the problems I had to solve
+by hand.
 
-## Try it
+## What came out
+
+Six ways of finding 94 problems in 168 synthetic orders. An AI wrote them in a separate session,
+without seeing the rules:
+
+| | Exceptions found | False alerts |
+| --- | --- | --- |
+| Rules for amounts, stock and statuses | 26% | 0 |
+| The same, and rules for Spanish text | 52% | 19 |
+| Those rules and Qwen3.5-4B | 93% | 22 |
+| Those rules and Swift-Qwen4-35B | 97% | 19 |
+| Qwen3.5-4B alone | 77% | 5 |
+| Swift-Qwen4-35B alone | 93% | 0 |
+
+- **The models found most of what the rules missed.** Even so, no mix of rules and AI met all the
+  conditions that were written before the test, so its recommendation is to keep the original rules.
+- **The rules for text were right in every order used to write them**, and wrong in 64 of 168
+  new ones. Testing them only with the first orders would have hidden it.
+- **The price of the tokens almost does not matter.** Missed problems, false alerts and the time of
+  people do.
+
+The orders are invented, and more than half have a problem on purpose. This does not say how often
+it happens in a real store. **[Read the report](docs/evaluation.md)** for the method, the mistakes
+and the limits.
+
+## See the results
+
+Download the repository and open `dashboard/index.html`. It needs no server, no key and no internet.
+You can read every order, see what each variant said, look at the mistakes and put your own costs.
+
+| An order | Costs |
+| --- | --- |
+| ![An order as a shipping label, with the decision of each variant](docs/dashboard/order.png) | ![The cost of each variant with your own assumptions](docs/dashboard/costs.png) |
+
+## Run the API
 
 With Docker:
 
@@ -61,6 +94,18 @@ messages, such as a customer who cancels, wants another size or has another addr
 for Spanish text look for them, and [a model can help](docs/assistant.md) with what they do not
 understand. The model can add an alert, but never remove one.
 
+## How it works
+
+```mermaid
+flowchart LR
+    store[Store] -->|events, details, messages| api[API]
+    api --> db[(PostgreSQL)]
+    db --> rules[Rules]
+    rules -->|nothing found, and<br>the messages are not clear| model[Model, optional]
+    rules --> person[A person decides]
+    model -->|can only add an alert| person
+```
+
 ## What was hard
 
 Webhooks arrive twice, late and at the same time. The result has to be the same:
@@ -87,16 +132,25 @@ pip install -e ".[dev]"
 pytest
 ```
 
-The PostgreSQL tests are skipped unless you give them a database. They delete
-its contents, so create an empty one:
+The PostgreSQL tests are skipped unless you give them a database. They delete its contents, so create
+an empty one. Two more need Node.js and Chrome.
 
 ```bash
 export TEST_DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/cod_lab_test
 pytest
 ```
 
-To run the API without Docker, set `DATABASE_URL` and `API_KEYS` and start
-`uvicorn cod_exception_lab.api:app`.
+The tests never need a real model: they use simulated answers. To run the API without Docker, set
+`DATABASE_URL`, `API_KEYS` and `TIME_ZONE`, and start `uvicorn cod_exception_lab.api:app`.
+
+**Repeat the evaluation.** The answers of the models are saved, so this makes the same tables, charts
+and dashboard without asking anything:
+
+```bash
+python evaluation/report.py --check
+```
+
+[The report](docs/evaluation.md#reproducibility) says how to ask a model again.
 
 | Path | Contents |
 | --- | --- |
@@ -105,23 +159,32 @@ To run the API without Docker, set `DATABASE_URL` and `API_KEYS` and start
 | `src/cod_exception_lab/assistant.py`, `review.py` | The model, and how it works with the rules |
 | `src/cod_exception_lab/storage.py`, `records.py`, `migrations/` | The database |
 | `src/cod_exception_lab/api.py`, `access.py` | The HTTP API and its permissions |
-| `evaluation/` | The synthetic orders and the comparison |
+| `evaluation/` | The orders, the protocol, the answers and the code that measures them |
+| `dashboard/` | The page with the results |
 
 ## Limits
 
-- It is meant to run on one computer, not on the internet. [Security](docs/security.md)
-  says what is missing.
-- The data is synthetic, so the results do not estimate how often these problems
-  happen in a real store.
-- The project only recommends a review. It does not ship, charge or message
-  anyone.
+- **Synthetic data.** Real customers write in other ways, and an AI wrote these orders.
+- It only recommends a review. It does not ship, charge, cancel or message anyone.
+- It is meant to run on one computer, not on the internet. [Security](docs/security.md) says what is
+  protected and what is missing.
+- One time zone for each installation, and only Spanish text.
 
-## AI assistance
+## Next
 
-Claude wrote the code, the tests and the documentation, including the commits
-merged under my name. The problem comes from my experience running COD stores,
-and I decide what gets built.
+- Test the original rules with the larger model in new orders. It looked like the best option, but it
+  was only an exploration.
+- A filter that asks the model less.
+- Labels from people who work in a store.
+
+[What changed in each version](CHANGELOG.md).
+
+## Who did what
+
+The problem, the question and the experience with COD stores are mine, and I decide what gets built.
+Claude, an AI model, wrote the code, the tests, the synthetic orders, the dashboard and the report,
+including the commits merged under my name. It also chose most of the method of the evaluation.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The fonts of the dashboard have [their own](dashboard/fonts/LICENSE.txt).

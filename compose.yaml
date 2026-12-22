@@ -20,6 +20,8 @@ services:
         demo-store:store:182e525d53fba47728b09bdeb4bded71cbcf1272506b1923670e07d6c50dda74,
         demo-reviewer:reviewer:32dc90f8d497d0e9c2feb824612a5bd35883a01ba25a4555e173b3a31909a2f2,
         demo-auditor:auditor:f319d1152d167bf6e2cd2a5b55d1f46fdac942b139f44054f902f8423226bd78
+      # Where the store is, to know which day each message is from.
+      TIME_ZONE: ${TIME_ZONE:-America/Bogota}
       # Without these, the rules do all the work. docs/assistant.md says how to set them.
       MODEL_URL: ${MODEL_URL:-}
       MODEL_NAME: ${MODEL_NAME:-}

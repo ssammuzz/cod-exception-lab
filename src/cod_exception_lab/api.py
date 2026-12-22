@@ -10,6 +10,7 @@ from datetime import UTC, date
 from functools import partial
 from typing import Annotated, Any, Literal
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.exceptions import RequestValidationError
@@ -174,7 +175,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         raise RuntimeError("API_KEYS is not set, so nobody could use the API")
     app.state.model = _model()
     app.state.daily_tokens = int(os.environ.get("MODEL_DAILY_TOKENS", "200000"))
-    with ConnectionPool(url, kwargs={"autocommit": True}, timeout=10) as pool:
+    # PostgreSQL returns every time in this zone. The rules and the model need the day of the
+    # store: a message of 8 p.m. in Bogota is from the next day in UTC.
+    zone = ZoneInfo(os.environ.get("TIME_ZONE") or "UTC").key
+    connect = {"autocommit": True, "options": f"-c timezone={zone}"}
+    with ConnectionPool(url, kwargs=connect, timeout=10) as pool:
         with pool.connection() as conn:
             storage.create_tables(conn)
         app.state.pool = pool

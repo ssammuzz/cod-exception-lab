@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 398" width="800" height="398" role="img" aria-label="The cheapest variant for each volume and frequency."><style>
+text { font: 13px system-ui, sans-serif; fill: var(--ink); }
+.title { font-size: 16px; font-weight: 600; } .name { font-weight: 600; }
+.soft { fill: var(--soft); } .small { font-size: 11.5px; }
+.surface { fill: var(--surface); } .grid { stroke: var(--grid); }
+.right { fill: var(--right); } .missed { fill: var(--missed); } .false { fill: var(--false); }
+.line { stroke: var(--step-2); stroke-width: 2; }
+.step-0 { fill: var(--step-0); } .step-1 { fill: var(--step-1); } .step-2 { fill: var(--step-2); }
+.on-dark { fill: var(--on-dark); }
+svg { --surface: #ffffff; --ink: #16201f; --soft: #5b6867; --grid: #dfe5e4; --right: #b7c3c1;
+  --missed: #d4480b; --false: #2563c9; --step-0: #e4eae9; --step-1: #9db9b4; --step-2: #1c4f48;
+  --on-dark: #ffffff; }
+@media (prefers-color-scheme: dark) { svg { --surface: #14191b; --ink: #e8eeed; --soft: #9aa8a7;
+  --grid: #2b3436; --right: #46555a; --missed: #f0703a; --false: #5b93f0; --step-0: #263033;
+  --step-1: #3f6a64; --step-2: #a5d6ce; --on-dark: #14191b; } }
+</style><rect class="surface" width="800" height="398"/>
+<text x="20" y="30" class="title" text-anchor="start">The cheapest variant, with invented costs</text>
+<text x="20" y="52" class="soft" text-anchor="start">A projection. Only the rates of detection come from the test.</text>
+<text x="150" y="84" class="soft" text-anchor="start">Orders in a month</text>
+<text x="20" y="106" class="soft small" text-anchor="start">Problems that only</text>
+<text x="20" y="120" class="soft small" text-anchor="start">the messages show</text>
+<text x="189" y="106" class="" text-anchor="middle">30</text>
+<text x="267" y="106" class="" text-anchor="middle">100</text>
+<text x="345" y="106" class="" text-anchor="middle">300</text>
+<text x="423" y="106" class="" text-anchor="middle">1,000</text>
+<text x="501" y="106" class="" text-anchor="middle">3,000</text>
+<text x="579" y="106" class="" text-anchor="middle">10,000</text>
+<text x="657" y="106" class="" text-anchor="middle">30,000</text>
+<text x="735" y="106" class="" text-anchor="middle">100,000</text>
+<text x="136" y="140" class="" text-anchor="end">10%</text>
+<rect x="150.0" y="118" width="76.0" height="32" class="step-1"/>
+<text x="188" y="138" class="small" text-anchor="middle">Improved</text>
+<rect x="228.0" y="118" width="76.0" height="32" class="step-1"/>
+<text x="266" y="138" class="small" text-anchor="middle">Improved</text>
+<rect x="306.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="344" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="384.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="422" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="462.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="500" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="540.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="578" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="618.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="656" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="118" width="76.0" height="32" class="step-2"/>
+<text x="734" y="138" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="174" class="" text-anchor="end">5%</text>
+<rect x="150.0" y="152" width="76.0" height="32" class="step-1"/>
+<text x="188" y="172" class="small" text-anchor="middle">Improved</text>
+<rect x="228.0" y="152" width="76.0" height="32" class="step-1"/>
+<text x="266" y="172" class="small" text-anchor="middle">Improved</text>
+<rect x="306.0" y="152" width="76.0" height="32" class="step-1"/>
+<text x="344" y="172" class="small" text-anchor="middle">Improved</text>
+<rect x="384.0" y="152" width="76.0" height="32" class="step-2"/>
+<text x="422" y="172" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="462.0" y="152" width="76.0" height="32" class="step-2"/>
+<text x="500" y="172" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="540.0" y="152" width="76.0" height="32" class="step-2"/>
+<text x="578" y="172" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="618.0" y="152" width="76.0" height="32" class="step-2"/>
+<text x="656" y="172" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="152" width="76.0" height="32" class="step-2"/>
+<text x="734" y="172" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="208" class="" text-anchor="end">2%</text>
+<rect x="150.0" y="186" width="76.0" height="32" class="step-1"/>
+<text x="188" y="206" class="small" text-anchor="middle">Improved</text>
+<rect x="228.0" y="186" width="76.0" height="32" class="step-1"/>
+<text x="266" y="206" class="small" text-anchor="middle">Improved</text>
+<rect x="306.0" y="186" width="76.0" height="32" class="step-1"/>
+<text x="344" y="206" class="small" text-anchor="middle">Improved</text>
+<rect x="384.0" y="186" width="76.0" height="32" class="step-2"/>
+<text x="422" y="206" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="462.0" y="186" width="76.0" height="32" class="step-2"/>
+<text x="500" y="206" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="540.0" y="186" width="76.0" height="32" class="step-2"/>
+<text x="578" y="206" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="618.0" y="186" width="76.0" height="32" class="step-2"/>
+<text x="656" y="206" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="186" width="76.0" height="32" class="step-2"/>
+<text x="734" y="206" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="242" class="" text-anchor="end">1%</text>
+<rect x="150.0" y="220" width="76.0" height="32" class="step-0"/>
+<text x="188" y="240" class="small" text-anchor="middle">Rules</text>
+<rect x="228.0" y="220" width="76.0" height="32" class="step-0"/>
+<text x="266" y="240" class="small" text-anchor="middle">Rules</text>
+<rect x="306.0" y="220" width="76.0" height="32" class="step-0"/>
+<text x="344" y="240" class="small" text-anchor="middle">Rules</text>
+<rect x="384.0" y="220" width="76.0" height="32" class="step-0"/>
+<text x="422" y="240" class="small" text-anchor="middle">Rules</text>
+<rect x="462.0" y="220" width="76.0" height="32" class="step-2"/>
+<text x="500" y="240" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="540.0" y="220" width="76.0" height="32" class="step-2"/>
+<text x="578" y="240" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="618.0" y="220" width="76.0" height="32" class="step-2"/>
+<text x="656" y="240" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="220" width="76.0" height="32" class="step-2"/>
+<text x="734" y="240" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="276" class="" text-anchor="end">0.5%</text>
+<rect x="150.0" y="254" width="76.0" height="32" class="step-0"/>
+<text x="188" y="274" class="small" text-anchor="middle">Rules</text>
+<rect x="228.0" y="254" width="76.0" height="32" class="step-0"/>
+<text x="266" y="274" class="small" text-anchor="middle">Rules</text>
+<rect x="306.0" y="254" width="76.0" height="32" class="step-0"/>
+<text x="344" y="274" class="small" text-anchor="middle">Rules</text>
+<rect x="384.0" y="254" width="76.0" height="32" class="step-0"/>
+<text x="422" y="274" class="small" text-anchor="middle">Rules</text>
+<rect x="462.0" y="254" width="76.0" height="32" class="step-0"/>
+<text x="500" y="274" class="small" text-anchor="middle">Rules</text>
+<rect x="540.0" y="254" width="76.0" height="32" class="step-2"/>
+<text x="578" y="274" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="618.0" y="254" width="76.0" height="32" class="step-2"/>
+<text x="656" y="274" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="254" width="76.0" height="32" class="step-2"/>
+<text x="734" y="274" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="310" class="" text-anchor="end">0.25%</text>
+<rect x="150.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="188" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="228.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="266" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="306.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="344" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="384.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="422" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="462.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="500" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="540.0" y="288" width="76.0" height="32" class="step-0"/>
+<text x="578" y="308" class="small" text-anchor="middle">Rules</text>
+<rect x="618.0" y="288" width="76.0" height="32" class="step-2"/>
+<text x="656" y="308" class="on-dark small" text-anchor="middle">AI</text>
+<rect x="696.0" y="288" width="76.0" height="32" class="step-2"/>
+<text x="734" y="308" class="on-dark small" text-anchor="middle">AI</text>
+<text x="136" y="344" class="" text-anchor="end">0%</text>
+<rect x="150.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="188" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="228.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="266" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="306.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="344" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="384.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="422" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="462.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="500" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="540.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="578" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="618.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="656" y="342" class="small" text-anchor="middle">Rules</text>
+<rect x="696.0" y="322" width="76.0" height="32" class="step-0"/>
+<text x="734" y="342" class="small" text-anchor="middle">Rules</text>
+<text x="20" y="380" class="soft" text-anchor="start">AI is always: Swift-Qwen4-35B only.</text></svg>

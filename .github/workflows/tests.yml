@@ -38,7 +38,9 @@ jobs:
       - run: ruff check
       - run: ruff format --check
       - run: mypy
-      # Fail if the PostgreSQL tests were skipped.
+      # The tables, the charts and the dashboard are the ones of the saved answers.
+      - run: python evaluation/report.py --check
+      # Fail if a test was skipped, such as the ones of PostgreSQL or the dashboard.
       - run: pytest | tee result.txt && ! grep -q skipped result.txt
         shell: bash
 

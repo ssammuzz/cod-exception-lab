@@ -417,6 +417,18 @@ def test_a_database_that_does_not_answer_returns_503(users, monkeypatch):
     assert "hunter2" not in response.text
 
 
+def test_the_day_of_a_message_is_the_one_of_the_store(users, monkeypatch):
+    monkeypatch.setenv("TIME_ZONE", "America/Bogota")
+    with TestClient(app):  # It reads the settings when it starts.
+        app.state.model = model = SimulatedModel(opinion())
+        users.store.post("/events", json=GOOD_EVENT)
+        users.store.put("/orders/order-001/details", json=DETAILS)
+        # It is already the 22nd in UTC.
+        users.store.post("/messages", json=MESSAGE | {"sent_at": "2026-12-21T21:30:00-05:00"})
+        users.reviewer.post("/orders/order-001/reviews")
+    assert '"at": "2026-12-21 21:30"' in model.questions[0]
+
+
 def test_an_event_and_its_audit_are_saved_together(users, conn, monkeypatch):
     def broken(*args):
         raise psycopg.OperationalError("the connection was lost")

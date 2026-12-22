@@ -1,0 +1,15 @@
+{
+ "computer": "a virtual machine with 2 cores of an Intel Xeon",
+ "python": "3.13.18",
+ "measurements": 8400,
+ "seconds": {
+  "Rules": {
+   "median": 1.6349995348718949e-06,
+   "p95": 4.135999915888533e-06
+  },
+  "Improved rules": {
+   "median": 9.004700041259639e-05,
+   "p95": 0.00015627699940523598
+  }
+ }
+}
