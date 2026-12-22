@@ -43,6 +43,15 @@ def test_supplier_messages(message, reasons):
     assert text_reviews(make_order(("supplier", message))) == reasons
 
 
+def test_f08_a_pending_condition_needs_review():
+    order = make_order(("store", "No entregar hasta que confirme el cambio"))
+    assert text_reviews(order) == {"unclear"}
+
+
+def test_f09_a_confirmed_change_needs_no_review():
+    assert text_reviews(make_order("Ya confirmé el cambio, sí pueden entregar")) == set()
+
+
 def test_the_last_word_counts():
     assert text_reviews(make_order("cancélelo", "perdón, sí lo quiero, mándelo")) == set()
     assert text_reviews(make_order("sí confirmo", "ya no lo quiero")) == {"customer_cancels"}

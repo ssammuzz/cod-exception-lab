@@ -1,7 +1,7 @@
 """Rules for the details and the messages of an order. They do not use any model.
 
-They are word lists and regular expressions for Spanish, written with the development set and
-nothing else. docs/review-policy.md says what each reason means.
+They are word lists and regular expressions for Spanish, written with the development set of the
+evaluation and nothing else. docs/review-policy.md says what each reason means.
 """
 
 import re

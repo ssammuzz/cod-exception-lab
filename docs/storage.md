@@ -10,9 +10,17 @@ in all those cases.
 | --- | --- | --- |
 | `orders` | order, with its current status and when that status happened | `order_id` |
 | `events` | event received, with the review codes it got | `(source, event_id)` |
+| `details` | order, with the newest product, units, address and date | `order_id` |
+| `messages` | message about an order | `(source, message_id)` |
+| `reviews` | recommendation, with what the model used | `review_id` |
+| `decisions` | decision of a person about a review | `decision_id` |
+| `audit_log` | action of a user of the API | `entry_id` |
 
-Events are never changed or deleted, so the status of an order can always be
-explained.
+Events, messages, decisions and the audit log only accept new rows. A trigger
+refuses to change or delete them, so what happened can always be explained, even if
+the code has a mistake.
+
+The files of `migrations/` create the tables. Each one runs once, when the API starts.
 
 ## Decisions
 
@@ -37,6 +45,18 @@ person decides.
 **A late cancellation still counts.** If a package is already moving when an
 earlier cancellation arrives, the order becomes cancelled and is flagged. It is
 the case where ignoring the late event would cost a shipment.
+
+**Messages and details can arrive before the order.** They have no reference to
+`orders`, because rejecting them would lose them.
+
+**The model is asked outside of any transaction.** The API reads the order, gives the
+connection back, asks, and saves the answer with another one. A slow model cannot
+block the webhooks, and one that fails cannot undo what was saved.
+
+**A review belongs to one state of the order.** It keeps a fingerprint of everything that
+it looked at. If nothing changed, the saved review is the answer and the model is not
+paid twice. If something arrived later, the review stops being current, and nobody can
+decide with it.
 
 ## How it is tested
 

@@ -2,6 +2,11 @@
 
 A rule flags an event for a person to check. It never changes an order.
 
+These five are the original rules. They only need the numbers and the statuses, and nothing can
+remove their alerts. [The review policy](review-policy.md) has eight more reasons, for the
+details and the messages of the order: `text_rules.py` looks for them with word lists, and
+[a model can help](assistant.md).
+
 | Code | Flag the event when | Why it matters |
 | --- | --- | --- |
 | `out_of_stock` | the order is `confirmed` and `stock` is 0 | The customer said yes, but there is nothing to ship. |
@@ -57,6 +62,6 @@ previous ones would take time proportional to its square.
 | F25 | Agreed 0, charged 0, no stock | `zero_agreed_amount` and `out_of_stock` |
 | F26 | Agreed 0, charged 0, cancelled | `zero_agreed_amount` |
 | F27 | In transit, then an older cancellation arrives | Cancelled, `change_after_close` |
-
-Free-text notes and model failures (F08, F09 and F12) come with the later
-milestones.
+| F08 | Note: "do not deliver until the change is confirmed" | `unclear` |
+| F09 | "I already confirmed the change, you can deliver it" | No review |
+| F12 | The model gives an answer that cannot be used, or takes too long | The rules decide |
