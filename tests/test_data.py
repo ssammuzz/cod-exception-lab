@@ -35,8 +35,12 @@ def test_labels_about_numbers_match_the_numbers(name):
 
 
 def test_no_family_is_in_both_sets():
-    families = [{label.family for label in load_labels(name).values()} for name in SETS]
-    assert not families[0] & families[1]
+    first, second = (
+        {label.family for label in load_labels(name).values()}
+        for name in ("development", "evaluation")
+    )
+    # Both have some orders without any message. There is nothing to learn from them.
+    assert first & second == {"no_messages"}
 
 
 def test_no_conversation_of_one_set_is_almost_the_same_in_the_other():

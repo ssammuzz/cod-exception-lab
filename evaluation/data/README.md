@@ -34,5 +34,7 @@ Claude, an AI model, in three separate roles that did not share what they knew:
 3. **A blind reviewer** labeled those 224 orders without seeing the labels. It agreed on the
    decision in all of them. In one, it gave one more reason.
 
+Both sets have normal orders without any message. It is the only situation in the two of them.
+
 They are the same model, so they can share the same blind spots. Nobody who works in a store has
 checked these labels.
