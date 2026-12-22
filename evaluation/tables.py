@@ -141,10 +141,8 @@ def reasons_table(summary: Summary) -> str:
 def countries_table(summary: Summary) -> str:
     def cell(item: Summary, country: str) -> str:
         tables = [Confusion(*counts) for counts in item["countries"][country]]
-        recall = spread([each.recall for each in tables], lambda value: f"{value * 100:.0f}%")
-        false = spread(
-            [each.false_positive_rate for each in tables], lambda value: f"{value * 100:.0f}%"
-        )
+        recall = spread([each.recall for each in tables], percent)
+        false = spread([each.false_positive_rate for each in tables], percent)
         return f"{recall} / {false}"
 
     countries = list(_main(summary)[0]["countries"])

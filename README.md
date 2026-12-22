@@ -20,12 +20,14 @@ without seeing the rules:
 
 | | Exceptions found | False alerts |
 | --- | --- | --- |
-| Rules for amounts, stock and statuses | 26% | 0 |
-| The same, and rules for Spanish text | 52% | 19 |
-| Those rules and Qwen3.5-4B | 93% | 22 |
-| Those rules and Swift-Qwen4-35B | 97% | 19 |
-| Qwen3.5-4B alone | 77% | 5 |
-| Swift-Qwen4-35B alone | 93% | 0 |
+| Rules for amounts, stock and statuses | 25.5% | 0 |
+| The same, and rules for Spanish text | 52.1% | 19 |
+| Those rules and Qwen3.5-4B | 92.6% | 22 |
+| Those rules and Swift-Qwen4-35B | 97.2% | 19 |
+| Qwen3.5-4B alone | 77.3% | 5.3 |
+| Swift-Qwen4-35B alone | 92.9% | 0 |
+
+Each model answered three times, and these are the averages.
 
 - **The models found most of what the rules missed.** Even so, no mix of rules and AI met all the
   conditions that were written before the test, so its recommendation is to keep the original rules.

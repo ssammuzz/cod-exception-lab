@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- The report, its charts and the dashboard show every measured percentage with one decimal. No result
+  changed. [What changed in the report](docs/evaluation.md#changes-to-this-report).
+
 ## 0.3.0
 
 - [The report](docs/evaluation.md) of the comparison between rules and AI: six configurations, 168

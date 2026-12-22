@@ -20,7 +20,7 @@
   },
   {
    "model": "qwen4-35b",
-   "server": "vLLM on a Dell machine with the NVIDIA GB10 chip and 128 GB, shared",
+   "server": "vLLM on a shared NVIDIA GB10-based inference server with 128 GB of unified memory",
    "data": "evaluation",
    "options": {
     "chat_template_kwargs": {
