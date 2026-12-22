@@ -16,37 +16,24 @@
 }
 
 :root {
-  --ground: #edf0ef;
-  --paper: #ffffff;
-  --ink: #16201f;
-  --soft: #526160;
-  --hair: #d3dad8;
-  --right: #b7c3c1;
-  --missed: #c94207;
-  --false: #2563c9;
-  --step-0: #e4eae9;
-  --step-1: #9db9b4;
-  --step-2: #1c4f48;
-  --on-step-2: #ffffff;
+  color-scheme: light dark;
+  --ground: light-dark(#edf0ef, #0f1415);
+  --paper: light-dark(#ffffff, #181e20);
+  --ink: light-dark(#16201f, #e8eeed);
+  --soft: light-dark(#526160, #9dabaa);
+  --hair: light-dark(#d3dad8, #2f393b);
+  --right: light-dark(#b7c3c1, #46555a);
+  --missed: light-dark(#c94207, #f0703a);
+  --false: light-dark(#2563c9, #6b9ef2);
+  --step-0: light-dark(#e4eae9, #263033);
+  --step-1: light-dark(#9db9b4, #3f6a64);
+  --step-2: light-dark(#1c4f48, #a5d6ce);
+  --on-step-2: light-dark(#ffffff, #14191b);
   --narrow: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #0f1415;
-    --paper: #181e20;
-    --ink: #e8eeed;
-    --soft: #9dabaa;
-    --hair: #2f393b;
-    --right: #46555a;
-    --missed: #f0703a;
-    --false: #6b9ef2;
-    --step-0: #263033;
-    --step-1: #3f6a64;
-    --step-2: #a5d6ce;
-    --on-step-2: #14191b;
-  }
-}
+/* A page that shows this one can choose. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
